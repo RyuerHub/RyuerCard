@@ -1,0 +1,1734 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f1f6">
+<title>離職集點卡</title>
+<style>#offwork-stampbook {
+  --ink:var(--text,#294b63); --deep:var(--primary,#345f80); --blue:var(--secondary,#527d9e); --mist:var(--wash,#e5edf2); --ice:var(--soft,#cbdae5); --line:var(--rule,#b6cbd9);
+  --paper:var(--sheet,#fffdfb); --faint:var(--secondary,#526d80); --focus:var(--primary,#1c628d);
+  font:400 16px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--ink);color-scheme:only light;text-align:left;
+  width:100%;max-width:360px;min-width:0;margin-inline:auto;border-radius:19px;
+  background:linear-gradient(147deg,var(--sheet,#f3f7f9) 0%,var(--sheet,#fefaf8) 61%,var(--canvas,#f2f6f9) 100%);
+}
+#offwork-stampbook *,#offwork-stampbook *::before,#offwork-stampbook *::after {box-sizing:border-box}
+#offwork-stampbook [hidden]{display:none!important}
+#offwork-stampbook h1,#offwork-stampbook h2,#offwork-stampbook p {margin:0}
+#offwork-stampbook button,#offwork-stampbook input {font:inherit;color:inherit}
+#offwork-stampbook button {appearance:none;-webkit-appearance:none;touch-action:manipulation;cursor:pointer;background:transparent;border:0;padding:0;margin:0;line-height:1.25}
+#offwork-stampbook button:disabled {cursor:default}
+#offwork-stampbook :focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#offwork-stampbook svg {display:block;flex:none;width:24px;height:24px;pointer-events:none}
+#offwork-stampbook .sb-wrap {width:100%;padding:10px 9px 12px}
+#offwork-stampbook .sb-top {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin-bottom:14px}
+#offwork-stampbook .sb-appbar {display:flex;align-items:center;gap:9px;min-height:44px}
+#offwork-stampbook .sb-brand-mark {background:var(--solid,var(--deep));border-radius:9px;display:grid;place-items:center;flex:none;width:29px;height:29px;color:var(--gold,#ffdfb6);font:23px/1 Georgia,serif;box-shadow:inset 0 0 0 3px #ffffff15}
+#offwork-stampbook h1 {font-size:19px;font-weight:750;letter-spacing:.055em;line-height:1.3}
+#offwork-stampbook .sb-new {grid-column:6;border:1px solid var(--line);color:var(--deep);background:transparent;font-size:1.38rem;line-height:1}
+#offwork-stampbook .sb-wallet {margin:0 0 16px}
+#offwork-stampbook .sb-field-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px}
+#offwork-stampbook .sb-icon-count {font-size:.79rem;color:var(--faint);line-height:1.35}
+#offwork-stampbook .sb-strip,#offwork-stampbook .sb-wallet-head {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#offwork-stampbook .sb-wallet-head {margin:0 0 8px;align-items:center}
+#offwork-stampbook .sb-wallet-modes {grid-column:1 / 6;display:flex;align-items:center;gap:6px}
+#offwork-stampbook .sb-wallet-modes button {min-height:44px;padding:0 7px;border-bottom:2px solid transparent;color:var(--faint);font-size:.88rem}
+#offwork-stampbook .sb-wallet-modes button[aria-pressed="true"] {color:var(--deep);font-weight:650;border-color:var(--muted,#6488a1)}
+#offwork-stampbook .sb-strip-items {display:contents}
+#offwork-stampbook .sb-tile,#offwork-stampbook .sb-empty,#offwork-stampbook .sb-page-tile,#offwork-stampbook .sb-new {min-width:0;min-height:44px;border-radius:12px;display:grid;place-items:center}
+#offwork-stampbook .sb-tile {position:relative;background:var(--sheet,#fffdfc);color:var(--blue);border:1px solid var(--line);height:100%}
+#offwork-stampbook .sb-tile[aria-pressed=true] {color:white;background:var(--solid,var(--deep));border:1px solid var(--primary,#325b78);box-shadow:inset 0 0 0 2px #ffffff1d}
+#offwork-stampbook .sb-tile[aria-pressed=true]::after {content:"";width:5px;height:5px;border-radius:50%;background:var(--gold,#f4cea4);position:absolute;right:5px;top:5px}
+#offwork-stampbook .sb-empty {border:1px dashed var(--soft,#c9d7df);background:#ffffff36}
+#offwork-stampbook .sb-page-tile {background:var(--wash,#e1ebf2);border:1px solid var(--rule,#a8bfce);color:var(--deep)}
+#offwork-stampbook .sb-page-tile:disabled {background:var(--canvas,#edf2f5);border-color:var(--soft,#d2dfe7);color:var(--edge,#98aeba)}
+#offwork-stampbook .sb-page-tile svg {width:19px;height:19px}
+#offwork-stampbook .sb-page-tile.returns-first svg {transform:rotate(180deg)}
+#offwork-stampbook .sb-picker-tile {grid-template-rows:25px auto;align-content:center;gap:3px;padding:5px 1px}
+#offwork-stampbook .sb-icon-caption {min-width:0;max-width:100%;font-size:.73rem;line-height:1.15;overflow-wrap:anywhere}
+#offwork-stampbook .sb-ticket{background:var(--paper);border:1px solid var(--rule,#aac1d2);border-radius:19px;box-shadow:0 3px 9px #536d8012,0 12px 24px -16px #476b8480;overflow:hidden}
+#offwork-stampbook .sb-cover {position:relative;padding:15px 17px 16px;background:linear-gradient(115deg,var(--canvas,#e5eff5) 2%,var(--wash,#d4e4f0) 58%,var(--soft,#c1d9e8));color:var(--ink)}
+#offwork-stampbook .sb-cover-copy {min-width:0}
+#offwork-stampbook .sb-cover h2 {display:flex;align-items:center;gap:10px;font-family:"STIX Two Text","Noto Serif TC","Songti TC","PMingLiU",serif;font-size:1.65rem;font-weight:700;letter-spacing:.045em;line-height:1.27}
+#offwork-stampbook .sb-card-name {display:inline-block;max-width:100%;min-height:43px;min-width:0;font:inherit;letter-spacing:inherit;line-height:1.27;text-align:start;overflow-wrap:anywhere;color:var(--text,#2d526e)}
+#offwork-stampbook .sb-card-name:hover,#offwork-stampbook .sb-card-name:focus-visible {text-decoration:underline dotted var(--muted,#69879c);text-underline-offset:5px}
+#offwork-stampbook .sb-progress-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;color:var(--primary,#385d76);font-size:.9rem;line-height:1.2}
+#offwork-stampbook .sb-progress-row b {font-size:1.3rem;color:var(--text,#294e69)}
+#offwork-stampbook .sb-divide {margin:0 2px;color:var(--secondary,#607f94)}
+#offwork-stampbook progress {appearance:none;-webkit-appearance:none;height:4px;width:56px;max-width:100%;border:0;border-radius:8px;overflow:hidden;background:var(--rule,#b5cbdb);color:var(--blue)}
+#offwork-stampbook progress::-webkit-progress-bar {background:var(--rule,#b5cbdb)}
+#offwork-stampbook progress::-webkit-progress-value {background:var(--secondary,#507da0);border-radius:8px}
+#offwork-stampbook progress::-moz-progress-bar {background:var(--secondary,#507da0)}
+#offwork-stampbook .sb-seal {display:flex;flex:none;align-items:center;padding-right:10px;border-right:1px solid var(--rule,#9ebaca);color:var(--secondary,#436f8d);pointer-events:none}
+#offwork-stampbook .sb-seal svg {width:28px;height:28px;stroke-width:1.6}
+
+#offwork-stampbook .sb-perf {position:relative;height:1px;background:repeating-linear-gradient(90deg,var(--rule,#a9becf) 0 4px,transparent 4px 8px)}
+#offwork-stampbook .sb-perf::before,#offwork-stampbook .sb-perf::after {content:"";position:absolute;top:-6px;width:12px;height:12px;border-radius:50%;border:1px solid var(--tint,#b8cdd9);background:var(--canvas,#f2f5f6)}
+#offwork-stampbook .sb-perf::before {left:-7px} #offwork-stampbook .sb-perf::after {right:-7px}
+#offwork-stampbook .sb-paper {padding:12px 8px}
+#offwork-stampbook .sb-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 3px}
+#offwork-stampbook .sb-cell {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:2px 0;color:var(--faint);border-radius:9px}
+#offwork-stampbook .sb-disc {position:relative;display:grid;place-items:center;width:32px;max-width:92%;aspect-ratio:1;border:1.5px dashed var(--rule,#adc1ce);border-radius:50%;background:var(--sheet,#f4f7f9);color:var(--secondary,#547a95)}
+#offwork-stampbook .sb-no {font:500 .69rem/1.15 "IBM Plex Mono",ui-monospace,monospace;color:var(--secondary,#597387)}
+#offwork-stampbook .sb-dimple {width:3px;height:3px;border-radius:50%;background:var(--rule,#aec1cd)}
+#offwork-stampbook .sb-plus-mark {font-size:1.2rem;line-height:1}
+#offwork-stampbook .sb-cell.is-next .sb-disc {border:1.5px solid var(--muted,#638daf);background:var(--canvas,#e4f0f6);color:var(--primary,#366582);box-shadow:0 0 0 2px #d8e7f06e}
+#offwork-stampbook .sb-cell.is-filled .sb-disc {border:1.5px solid var(--secondary,#547e9e);background:var(--stamp,#628bad);color:white;box-shadow:inset 0 0 0 2px var(--rule,#a9c5d9)}
+#offwork-stampbook .sb-flower {font:20px/1 Georgia,serif}
+#offwork-stampbook .sb-cell .sb-disc svg {width:64%;height:64%;stroke-width:1.75}
+#offwork-stampbook .sb-cell[aria-expanded=true] {background:var(--canvas,#e6eff5);box-shadow:inset 0 0 0 1px var(--edge,#8cabc0)}
+#offwork-stampbook .sb-pages {display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.82rem;margin-top:9px;color:var(--faint)}
+#offwork-stampbook .sb-pages button {padding:6px 8px;border-radius:8px;min-height:34px;color:var(--deep);background:var(--canvas,#e7eff4)}
+#offwork-stampbook .sb-pages button:disabled {color:var(--edge,#8999a3);background:var(--canvas,#f1f4f6)}
+#offwork-stampbook .sb-date {display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0 0;padding:3px 4px 3px 9px;border:1px solid var(--rule,#a9c2d3);border-radius:9px;background:var(--canvas,#eaf2f7);font-size:.84rem;color:var(--primary,#31566f)}
+#offwork-stampbook .sb-date-copy {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+#offwork-stampbook .sb-date button {display:grid;place-items:center;min-width:34px;min-height:35px;font-size:1.25rem;color:var(--deep)}
+#offwork-stampbook .sb-actions {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:9px;margin-top:14px}
+#offwork-stampbook .sb-press,#offwork-stampbook .sb-secondary {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 10px;border-radius:12px;font-weight:700}
+#offwork-stampbook .sb-press {color:white;background:var(--solid,var(--deep));border:1px solid var(--text,#2d536e)}
+#offwork-stampbook .sb-secondary {background:var(--paper);color:var(--deep);border:1px solid var(--line);font-size:.9rem}
+#offwork-stampbook .sb-press:disabled,#offwork-stampbook .sb-secondary:disabled {color:var(--secondary,#667d8e);background:var(--canvas,#e8eef1);border-color:var(--soft,#ccdae2)}
+#offwork-stampbook .sb-formbox {margin-top:13px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:14px}
+#offwork-stampbook .sb-formbox h2 {font-size:1.3rem;line-height:1.4}
+#offwork-stampbook .sb-form-head {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#offwork-stampbook .sb-formbox label,#offwork-stampbook .sb-field-head {font-size:.92rem;font-weight:650}
+#offwork-stampbook .sb-formbox label {display:block;margin:13px 0 5px}
+#offwork-stampbook .sb-field-head {margin:14px 0 6px}
+#offwork-stampbook .sb-picked {font-size:.82rem;font-weight:500;color:var(--faint)}
+#offwork-stampbook .sb-icon-count {margin:5px 0 0;text-align:end}
+#offwork-stampbook .sb-formbox input {display:block;width:100%;min-height:45px;border:1px solid var(--rule,#adc1cf);background:var(--sheet,#fff);padding:8px 11px;border-radius:8px;font-size:1rem}
+#offwork-stampbook .sb-step {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
+#offwork-stampbook .sb-step input {text-align:center;appearance:textfield;-moz-appearance:textfield}
+#offwork-stampbook .sb-step input::-webkit-inner-spin-button {appearance:none}
+#offwork-stampbook .sb-step button,#offwork-stampbook .sb-presets button {background:var(--canvas,#f0f5f8);border:1px solid var(--line);border-radius:8px}
+#offwork-stampbook .sb-step button {font-size:1.16rem;min-height:44px}
+#offwork-stampbook .sb-presets {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#offwork-stampbook .sb-presets button {min-height:32px;border-radius:18px;padding:3px 9px;font-size:.83rem}
+#offwork-stampbook .sb-presets button[aria-pressed=true] {border-color:var(--edge,#8daac0);background:var(--wash,#dceaf3);color:var(--text,#2e526c)}
+#offwork-stampbook .sb-help {color:var(--faint);font-size:.81rem;margin:8px 0 0}
+#offwork-stampbook .sb-error,#offwork-stampbook .sb-storage {color:var(--text,#6b4529);font-size:.86rem;background:var(--wash,#faead8);border-radius:8px;padding:7px 9px;margin:10px 0 0}
+#offwork-stampbook .sb-submit {width:100%;margin-top:15px}
+#offwork-stampbook .sb-delete-area {margin-top:12px;border-top:1px solid var(--wash,#dce5eb);padding-top:4px}
+#offwork-stampbook .sb-delete-area:has(.sb-delete-prompt:not([hidden])) {border:0;padding:0;margin:0}
+#offwork-stampbook .sb-delete-link {display:block;margin-inline:auto;min-height:44px;padding:8px 14px;color:var(--danger,#925147);font-size:.9rem}
+#offwork-stampbook .sb-delete-prompt h3 {margin:0 0 6px;overflow-wrap:anywhere;font-size:1.03rem}
+#offwork-stampbook .sb-delete-prompt p {color:var(--faint);font-size:.89rem}
+#offwork-stampbook .sb-delete-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+#offwork-stampbook .sb-seal-action {display:block;min-height:44px;margin:14px auto 0;padding:8px 22px;border:1px solid var(--edge,#8ba9bb);border-radius:12px;background:var(--paper);color:var(--deep);font-weight:650}
+#offwork-stampbook .sb-seal-dialog {width:min(350px,calc(100% - 36px));padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;box-shadow:0 12px 44px #293f572b}
+#offwork-stampbook .sb-seal-dialog::backdrop {background:#20374668}
+#offwork-stampbook .sb-seal-dialog h2 {font-size:1.2rem;overflow-wrap:anywhere}
+#offwork-stampbook .sb-seal-dialog p {margin-top:9px;line-height:1.65}
+#offwork-stampbook .sb-delete-confirm {min-height:46px;border-radius:12px;background:#874b42;color:white;font-weight:650}
+#offwork-stampbook .sb-empty-wallet {border:1px dashed var(--line);border-radius:16px;padding:27px 16px;text-align:center}
+#offwork-stampbook .sb-empty-wallet h2 {font-size:1.07rem}
+#offwork-stampbook .sb-empty-wallet p {margin-top:6px;color:var(--faint);font-size:.88rem}
+#offwork-stampbook .sb-sr {position:absolute;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@keyframes sb-stamp-in {from {transform:scale(1.17) rotate(-6deg);opacity:.55} to {transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:no-preference) {#offwork-stampbook .sb-just .sb-disc {animation:sb-stamp-in .22s ease-out}}
+html {--sb-tabs-height:3.875rem;background:var(--canvas,#f0f4f6);color-scheme:only light}
+html:has(.sb-tabs:not([hidden])) {scroll-padding-bottom:calc(var(--sb-tabs-height) + env(safe-area-inset-bottom) + 12px)}
+body {margin:0;min-height:100dvh;padding:env(safe-area-inset-top) 0 0;background:linear-gradient(160deg,var(--canvas,#edf3f7),var(--sheet,#f9f8f5))}
+#offwork-stampbook {--app-width:394px;max-width:var(--app-width);min-height:calc(100dvh - env(safe-area-inset-top));border-radius:0}
+#offwork-stampbook .sb-wrap {padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
+#offwork-stampbook .sb-wrap:has(> .sb-tabs:not([hidden])) {padding-bottom:calc(var(--sb-tabs-height) + env(safe-area-inset-bottom) + 16px)}
+#load-state {max-width:360px;margin:40px auto;padding:16px;color:var(--primary,#345f80);font:16px/1.6 system-ui,sans-serif}
+#load-state button {display:block;margin-top:12px;padding:8px 14px}
+#offwork-stampbook .sb-tabs {
+  position:fixed;inset-inline:0;bottom:0;z-index:2;width:100%;max-width:var(--app-width);margin-inline:auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  height:calc(var(--sb-tabs-height) + env(safe-area-inset-bottom));padding:6px 14px calc(6px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--tint,#bdced9);background:var(--sheet,#f7fafb);box-shadow:0 -3px 12px #3658700d;
+}
+#offwork-stampbook .sb-tabs a {display:grid;place-items:center;min-height:44px;border-radius:12px;color:var(--secondary,#526d80);text-decoration:none;font-size:.94rem;font-weight:570;touch-action:manipulation}
+#offwork-stampbook .sb-tabs a[aria-current="page"] {background:var(--wash,#dceaf2);color:var(--text,#294f6b);font-weight:700}
+#offwork-stampbook .sb-cover h2 {font-size:1.43rem}
+#offwork-stampbook .sb-progress-row {font-size:.78rem;color:var(--secondary,#506e82);margin-top:1px;gap:10px}
+#offwork-stampbook .sb-progress-row b {font-size:.88rem;color:inherit;font-weight:600}
+#offwork-stampbook .sb-date {display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:3px}
+#offwork-stampbook .sb-date-copy {grid-area:1 / 1}
+#offwork-stampbook .sb-date [data-node=dateClose] {grid-area:1 / 2;align-self:start;min-width:40px;min-height:40px}
+#offwork-stampbook .sb-date .sb-reason-copy {grid-area:2 / 1;min-width:0;align-self:center;margin:0}
+#offwork-stampbook .sb-date [data-node=dateEdit] {grid-area:2 / 2;justify-self:end;align-self:start}
+#offwork-stampbook .sb-edit-icon {display:grid;place-items:center;width:44px;min-height:44px;flex:none;border-radius:10px;color:var(--blue)}
+#offwork-stampbook .sb-edit-icon svg {width:17px;height:17px}
+#offwork-stampbook .sb-edit-icon:active {background:var(--mist)}
+#offwork-stampbook .sb-text-button {display:inline-flex;align-items:center;min-height:40px;font-size:.84rem;font-weight:590;color:var(--primary,#416681);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule,#a3bac9)}
+#offwork-stampbook .sb-diary-head {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#offwork-stampbook .sb-diary h2,#offwork-stampbook .sb-reason-panel h2 {font:650 1.36rem/1.4 "STIX Two Text","Noto Serif TC","PMingLiU",serif;margin:0;color:var(--text,#2d506b)}
+#offwork-stampbook .sb-sort {display:flex;padding:3px;background:var(--canvas,#e6eef3);border:1px solid var(--tint,#c4d5df);border-radius:10px}
+#offwork-stampbook .sb-sort button {font-size:.82rem;color:var(--primary,#48697f);padding:5px 9px;min-height:35px;border-radius:7px}
+#offwork-stampbook .sb-sort button[aria-pressed=true] {background:var(--sheet,#fffdfa);color:var(--text,#2c526c);box-shadow:0 1px 3px #24465b29;font-weight:650}
+#offwork-stampbook .sb-filter {margin:10px 0 5px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 12px}
+#offwork-stampbook .sb-filter > summary {min-height:44px;padding:11px 0;color:var(--deep);font-size:.9rem;font-weight:600;cursor:pointer}
+#offwork-stampbook .sb-filter-tools {display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--wash,#d9e4eb)}
+#offwork-stampbook .sb-filter-tools button {min-height:44px}
+#offwork-stampbook .sb-filter-tools button:disabled {color:var(--faint);text-decoration:none}
+#offwork-stampbook .sb-filter-group {min-width:0;border:0;padding:0;margin:0 0 10px}
+#offwork-stampbook .sb-filter-group legend {padding:0;color:var(--faint);font-size:.85rem;font-weight:600}
+#offwork-stampbook .sb-filter-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+#offwork-stampbook .sb-filter-options label {display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;cursor:pointer;font-size:.9rem}
+#offwork-stampbook .sb-filter-options input {flex:none;width:17px;height:17px;accent-color:var(--deep);margin:0}
+#offwork-stampbook .sb-filter-options svg {width:16px;height:16px;color:var(--blue)}
+#offwork-stampbook .sb-filter-options span {overflow-wrap:anywhere;min-width:0}
+#offwork-stampbook .sb-journal-total {font-size:.81rem;margin:3px 0 13px;color:var(--faint)}
+#offwork-stampbook .sb-timeline {list-style:none;margin:0;padding:0}
+#offwork-stampbook .sb-event {display:grid;grid-template-columns:63px minmax(0,1fr);gap:12px;position:relative;min-width:0}
+#offwork-stampbook .sb-when {position:relative;border-inline-end:1px solid var(--rule,#abc2d2);display:flex;align-items:flex-start;flex-direction:column;padding:7px 10px 12px 1px;line-height:1.35;color:var(--primary,#45677d)}
+#offwork-stampbook .sb-when::after {content:"";position:absolute;right:-4.5px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--soft,#f7e0c2);border:1.5px solid var(--muted,#648ba5)}
+#offwork-stampbook .sb-event:first-child .sb-when {border-image:linear-gradient(transparent 15px,var(--rule,#abc2d2) 15px) 1}
+#offwork-stampbook .sb-event:last-child .sb-when {border-image:linear-gradient(var(--rule,#abc2d2) 20px,transparent 20px) 1}
+#offwork-stampbook .sb-event:only-child .sb-when {border-color:transparent;border-image:none}
+#offwork-stampbook .sb-year,#offwork-stampbook .sb-hour {font-size:.78rem;color:var(--secondary,#516d81)}
+#offwork-stampbook .sb-day {font-size:.96rem;font-weight:650}
+#offwork-stampbook .sb-event-body,#offwork-stampbook .sb-reason-panel {min-width:0;border-radius:13px;background:var(--paper);border:1px solid var(--soft,#c7d7e0)}
+#offwork-stampbook .sb-event-body {padding:4px 9px 10px 11px;margin:0 0 10px}
+#offwork-stampbook .sb-event-head {display:flex;align-items:center;gap:6px}
+#offwork-stampbook .sb-event-icon {color:var(--secondary,#527d9e)}
+#offwork-stampbook .sb-event-icon svg {width:17px;height:17px}
+#offwork-stampbook .sb-event-head h3 {margin:0;min-width:0;font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
+#offwork-stampbook .sb-slot {margin-left:auto;white-space:nowrap;font-size:.76rem;color:var(--faint)}
+#offwork-stampbook .sb-reason-copy,#offwork-stampbook .sb-excerpt {margin:7px 0 1px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.65;color:var(--text,#294b63)}
+#offwork-stampbook .is-blank {font-size:.84rem;color:var(--secondary,#667784)}
+#offwork-stampbook .sb-date .is-blank {color:var(--secondary,#5d707e)}
+#offwork-stampbook .sb-long summary {cursor:pointer;list-style:none;font-size:.83rem;color:var(--primary,#426a85)}
+#offwork-stampbook .sb-long summary::-webkit-details-marker {display:none}
+#offwork-stampbook .sb-excerpt {display:block}
+#offwork-stampbook .sb-read-less,#offwork-stampbook .sb-long[open] .sb-excerpt,#offwork-stampbook .sb-long[open] .sb-read-more {display:none}
+#offwork-stampbook .sb-long[open] .sb-read-less {display:inline}
+#offwork-stampbook .sb-long[open] summary {padding:6px 0}
+#offwork-stampbook .sb-reason-panel {padding:19px 15px}
+#offwork-stampbook .sb-entry-meta,#offwork-stampbook .sb-journal-empty {font-size:.88rem;line-height:1.55;color:var(--faint);overflow-wrap:anywhere}
+#offwork-stampbook .sb-entry-meta {margin:5px 0 19px}
+#offwork-stampbook .sb-reason-panel label {display:block;font-weight:650;font-size:.93rem;margin:0 0 7px}
+#offwork-stampbook .sb-reason-panel small {font-size:.8rem;font-weight:450;margin-left:4px;color:var(--faint)}
+#offwork-stampbook textarea {box-sizing:border-box;resize:vertical;width:100%;min-height:145px;max-height:58dvh;font:inherit;line-height:1.65;padding:10px 12px;color:var(--ink);background:var(--sheet,#fbfdfe);border:1px solid var(--rule,#a6becf);border-radius:10px}
+#offwork-stampbook .sb-journal-empty {padding:25px 13px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+#offwork-stampbook .sb-shortcuts {margin:0 0 16px;padding-bottom:13px;border-bottom:1px solid var(--wash,#d9e4eb)}
+#offwork-stampbook .sb-quick-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#offwork-stampbook .sb-quick-head h3 {margin:0;font-size:.93rem;color:var(--ink)}
+#offwork-stampbook .sb-quick-head button,#offwork-stampbook .sb-quick-chips button,#offwork-stampbook .sb-quick-list button {min-height:44px}
+#offwork-stampbook .sb-quick-chips {display:flex;align-items:flex-start;flex-wrap:wrap;gap:7px}
+#offwork-stampbook .sb-quick-chips button {max-width:100%;padding:6px 13px;border:1px solid var(--rule,#afc6d6);border-radius:24px;background:var(--canvas,#edf4f8);color:var(--deep);font-size:.91rem;overflow-wrap:anywhere}
+#offwork-stampbook .sb-quick-chips button:active {background:var(--wash,#d3e4ef)}
+#offwork-stampbook .sb-quick-empty {font-size:.87rem;color:var(--faint)}
+#offwork-stampbook .sb-quick-list {list-style:none;padding:0;margin:0}
+#offwork-stampbook .sb-quick-list li {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;border-bottom:1px solid var(--wash,#e0e8ed)}
+#offwork-stampbook .sb-quick-list span {font-size:.94rem;overflow-wrap:anywhere}
+#offwork-stampbook .sb-quick-list button {min-width:44px;color:var(--deep);font-size:.85rem}
+#offwork-stampbook .sb-quick-list .sb-quick-remove {color:var(--danger,#8d5047)}
+#offwork-stampbook #quick-panel label {margin:10px 0 6px;font-size:.86rem}
+#offwork-stampbook .sb-quick-fields {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#offwork-stampbook .sb-quick-fields input {width:100%;min-width:0;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--rule,#adc1cf);background:var(--sheet,#fff);font:inherit}
+#offwork-stampbook .sb-quick-save {min-height:44px;padding:6px 12px;color:white;background:var(--solid,var(--deep));border-radius:8px;font-size:.9rem}
+#load-state a {display:inline-block;padding:8px 12px;margin-top:8px;color:var(--primary,#345f80)}
+#offwork-stampbook .sb-gear {margin-left:auto;width:44px;height:44px;display:grid;place-items:center;color:var(--blue)}
+#offwork-stampbook .sb-gear svg {width:23px;height:23px}
+#offwork-stampbook .sb-new {border-color:var(--soft,#c6d7e2);border-style:dashed;color:var(--muted,#7093ac);font-size:1.12rem;border-radius:14px}
+#offwork-stampbook .sb-card-name svg {display:inline-block;width:16px;height:16px;margin-left:7px;vertical-align:middle;color:var(--muted,#638aa5)}
+#offwork-stampbook .sb-settings [data-node=options] button {display:block;width:100%;text-align:left;padding:15px 2px;border-top:1px solid var(--mist);font-weight:600}
+#offwork-stampbook .sb-settings small {display:block;color:var(--faint);font-size:13px;font-weight:400;margin-top:5px}
+#offwork-stampbook .sb-settings [data-node=reset] {color:var(--danger,#a44841)}
+#offwork-stampbook .sb-settings [data-node=notice]:empty {display:none}
+#offwork-stampbook .sb-settings [data-node=notice] {background:var(--canvas,#eaf3f8);padding:10px;border-radius:10px;font-size:14px}
+#offwork-stampbook .sb-settings [data-node=details] {white-space:pre-line;margin-bottom:16px}
+#offwork-stampbook .sb-filename {display:flex;align-items:center;gap:8px;color:var(--blue);margin-top:8px}
+#offwork-stampbook .sb-filename input {min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sheet,#fff);color:var(--ink)}
+#offwork-stampbook [data-node=naming] {margin-top:14px}
+#offwork-stampbook [data-node=notice] {overflow-wrap:anywhere}
+#offwork-stampbook [data-node=toBackup] {width:100%}
+#offwork-stampbook .sb-press.final-reset {order:-1;background:#a44340;border-color:#a44340}
+html[data-theme]:not([data-theme=mist]) {
+ --text:color-mix(in srgb,var(--base) 76%,black);
+ --primary:var(--base);--secondary:color-mix(in srgb,var(--base) 88%,white);
+ --muted:color-mix(in srgb,var(--base) 80%,white);
+ --edge:color-mix(in srgb,var(--base) 44%,var(--tint));
+ --rule:color-mix(in srgb,var(--base) 16%,var(--tint));
+ --soft:color-mix(in srgb,var(--tint) 70%,white);
+ --wash:color-mix(in srgb,var(--tint) 38%,white);
+ --canvas:color-mix(in srgb,var(--tint) 18%,white);
+ --sheet:color-mix(in srgb,var(--gold) 9%,white);
+ --stamp:color-mix(in srgb,var(--base) 80%,var(--tint));
+}
+html[data-theme=night]:not([data-theme=mist]) {
+ --text:#fafafa;--primary:#e9e9eb;--secondary:#ceced2;--muted:#bcbcc1;
+ --edge:#73737a;--rule:#505055;--tint:#3b3b41;--soft:#353539;--wash:#29292c;
+ --canvas:#151517;--sheet:#202023;--solid:#535358;--stamp:#606067;--danger:#ffb4ad;color-scheme:only dark;
+}
+html[data-theme=night] #offwork-stampbook {color-scheme:only dark}
+html[data-theme=night] #offwork-stampbook .sb-press {border-color:var(--edge)}
+html[data-theme=prism] #offwork-stampbook .sb-cover {background:linear-gradient(115deg,#ffebcf,#f9dbe3,#e3dafb,#d4efeb)}
+html[data-theme=prism] #offwork-stampbook .is-filled .sb-disc,
+html[data-theme=prism] #offwork-stampbook .sb-tile[aria-pressed=true] {background:linear-gradient(135deg,#c07085,#8864a7,#508380)}
+html[data-theme=prism] #offwork-stampbook .sb-tabs a[aria-current=page] {background:linear-gradient(105deg,#fce3ca,#eddafa,#d4efeb)}
+#offwork-stampbook .sb-long[open] .sb-reason-copy {cursor:pointer}
+#offwork-stampbook .sb-guide {max-height:85dvh;overflow:auto}
+#offwork-stampbook .sb-guide p {font-size:.94rem;margin:13px 0}
+#offwork-stampbook .sb-guide .sb-placeholder {font-size:.85rem;color:var(--faint)}
+#offwork-stampbook .sb-guide button {width:100%;margin-top:6px}
+#offwork-stampbook .sb-settings .sb-offline {display:block;text-decoration:none;color:inherit;font-weight:600;padding:14px 2px;border-top:1px solid var(--mist)}
+#offwork-stampbook .sb-colors {padding:14px 0 10px;font-weight:600}
+#offwork-stampbook [data-node=swatches] {display:grid;grid-template-columns:repeat(8,1fr);margin:6px -4px 0}
+#offwork-stampbook .sb-settings [data-node=options] .sb-swatch {display:grid;place-items:center;padding:0;border:none;height:44px}
+#offwork-stampbook .sb-swatch::before {
+  content:"";grid-area:1/1;width:0;height:0;border:clamp(12px,3.6vw,15px) solid;
+  border-color:var(--sample-light) var(--sample-dark) var(--sample-dark) var(--sample-light);
+  border-radius:50%;outline:1px solid #0002;outline-offset:-1px;
+}
+#offwork-stampbook .sb-swatch[aria-pressed=true]::before {outline:1.5px solid var(--ink);outline-offset:2px}
+#offwork-stampbook .sb-swatch[aria-pressed=true]::after {
+  content:"";grid-area:1/1;width:7px;height:14px;border:solid white;border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg);filter:drop-shadow(0 1px 1px #0009)
+}
+#offwork-stampbook :is(input,textarea,button,dialog,select) {color-scheme:inherit}
+</style>
+
+
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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"></head><body>
+<p id="load-state" role="status">正在開啟卡夾…</p>
+<div id="offwork-stampbook" hidden lang="zh-Hant-TW">
+  <div class="sb-wrap">
+    <div class="sb-top">
+      <header class="sb-appbar"><span class="sb-brand-mark" aria-hidden="true">✦</span><h1>離職集點卡</h1><button class="sb-gear" data-node="settings" aria-label="設定" title="設定"></button></header>
+    <dialog class="sb-seal-dialog sb-guide" data-node="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">使用說明</h2>
+      <p data-node="resetDone" hidden><strong>重製完成</strong></p>
+      <p>本 App 無需網路，沒有伺服器。所有紀錄只存在本機瀏覽器中。請用相同瀏覽器開啟同一份檔案，移動檔案、清除資料或使用無痕模式都可能讓紀錄遺失。</p>
+      <p>換手機前，請到「<strong>設定</strong>」選擇「<strong>備份</strong>」，確認已存好 JSON 檔。將檔案傳到新手機，再用「<strong>復原</strong>」匯入。復原會覆蓋現有紀錄。</p>
+      <p>請另外保管備份檔。若紀錄和備份都遺失，就無法復原。</p>
+      <p>離線版不會連網檢查更新，也不會發送更新通知。新版本將於 GitHub 發布。</p>
+      <p class="sb-placeholder">GitHub 網址待補</p>
+      <button class="sb-press" data-node="closeGuide">關閉</button>
+    </dialog>
+    <dialog class="sb-seal-dialog sb-settings" data-node="prefs" aria-label="設定">
+      <div class="sb-form-head"><h2>設定</h2><button class="sb-text-button" data-node="exitPrefs">關閉</button></div>
+      <div data-node="options">
+        <section class="sb-colors"><div>色彩主題</div><div data-node="swatches" role="group" aria-label="色彩主題"></div></section>
+        <button data-node="help">說明</button>
+        
+        <button data-node="backup">備份<small>下載當前紀錄，包含卡片、日記與快捷詞</small></button>
+        <button data-node="restore">復原<small>上傳紀錄，從 JSON 備份檔復原</small></button>
+        <input type="file" hidden data-node="file" accept=".json,application/json">
+        <button data-node="reset">重製<small>清空全部紀錄與快捷詞</small></button>
+      </div>
+      <div data-node="naming" hidden>
+        <label for="backup-title">備份檔名</label>
+        <div class="sb-filename"><input id="backup-title" data-node="filename" autocomplete="off" maxlength="70" enterkeyhint="done"><span>.json</span></div>
+        <div class="sb-delete-actions"><button class="sb-secondary" data-node="backPrefs">返回</button><button class="sb-press" data-node="downloadNow">下載備份</button></div>
+      </div>
+      <div data-node="review" hidden><p data-node="details"></p>
+        <button class="sb-secondary" data-node="toBackup" hidden>前往備份</button>
+        <div class="sb-delete-actions"><button class="sb-secondary" data-node="keep">取消</button><button class="sb-press" data-node="apply"></button></div>
+      </div>
+      <p role="status" data-node="notice"></p>
+    </dialog>
+        <section id="sb-editor-panel" class="sb-formbox" data-node="editor" aria-labelledby="sb-form-title" hidden>
+          <div class="sb-form-head"><h2 id="sb-form-title" data-node="formTitle" tabindex="-1">新增卡片</h2><button type="button" class="sb-text-button" data-node="editorCancel">取消</button></div>
+          <div data-node="fields" role="group" aria-labelledby="sb-form-title">
+            <label for="sb-name">卡片名稱</label>
+            <input id="sb-name" data-node="nameInput" type="text" autocomplete="off" placeholder="工作日常、存旅費…">
+            <div class="sb-field-head"><span id="sb-icon-label">卡片圖示</span><span class="sb-picked" data-node="pickedName"></span></div>
+            <div class="sb-strip" role="group" aria-labelledby="sb-icon-label"><div class="sb-strip-items" data-node="iconChoices"></div><button type="button" class="sb-page-tile" data-node="iconNext" aria-label="下一頁圖示"></button></div>
+            <div class="sb-icon-count" data-node="iconPageLabel"></div>
+            <div data-node="capacity"><label for="sb-count">總格數</label>
+            <div class="sb-step"><button type="button" data-node="minus" aria-label="減少六格">−</button><input id="sb-count" data-node="sizeInput" type="number" value="18" step="6" min="6" inputmode="numeric" aria-describedby="sb-size-help"><button type="button" data-node="plus" aria-label="增加六格">＋</button></div>
+            <div class="sb-presets" data-node="presets" aria-label="常用格數"></div>
+            <p class="sb-help" id="sb-size-help" data-node="sizeHint">每排 6 格，格數可以直接輸入。</p></div>
+            <button type="button" class="sb-press sb-submit" data-node="save">建立卡片</button>
+          </div>
+          <div class="sb-delete-area" data-node="deleteArea" hidden>
+            <button type="button" class="sb-delete-link" data-node="deleteAsk">刪除卡片</button>
+            <div class="sb-delete-prompt" data-node="deletePrompt" role="group" aria-labelledby="sb-delete-name" aria-describedby="sb-delete-help" hidden>
+              <h3 id="sb-delete-name" data-node="deleteName"></h3>
+              <p id="sb-delete-help">刪除後，這張卡的點數與日記紀錄都會一併刪除，無法復原。</p>
+              <div class="sb-delete-actions">
+                <button type="button" class="sb-secondary" data-node="deleteCancel">保留卡片</button>
+                <button type="button" class="sb-delete-confirm" data-node="deleteConfirm">確認刪除</button>
+              </div>
+            </div>
+          </div>
+          <p class="sb-error" data-node="formError" role="alert" hidden></p>
+        </section>
+    </div>
+    <main data-node="home">
+      <nav class="sb-wallet" aria-label="卡夾">
+        <div class="sb-wallet-head">
+          <div class="sb-wallet-modes" role="group" aria-label="卡片分類">
+            <button type="button" data-node="usingView" aria-pressed="true">使用中</button>
+            <button type="button" data-node="archivedView" aria-pressed="false">封存的記憶</button>
+          </div>
+          <button type="button" class="sb-new" data-node="newCard" aria-label="新增卡片" title="新增卡片" aria-controls="sb-editor-panel"><span aria-hidden="true">＋</span></button>
+        </div>
+        <div class="sb-strip" data-node="walletStrip"><div class="sb-strip-items" data-node="list"></div><button type="button" class="sb-page-tile" data-node="walletNext" aria-label="下一頁卡片" disabled></button></div>
+      </nav>
+      <section class="sb-empty-wallet" data-node="emptyWallet" hidden>
+        <h2 data-node="emptyTitle">還沒有使用中的卡片</h2>
+        <p data-node="emptyHelp">點上方的「＋」新增卡片。</p>
+      </section>
+      <section class="sb-ticket" hidden data-node="ticket" aria-labelledby="sb-card-name">
+        <div class="sb-cover">
+          <div class="sb-cover-copy">
+            <h2><span class="sb-seal" data-node="seal" aria-hidden="true"></span><button type="button" class="sb-card-name" data-node="editCard" title="點卡片名稱即可編輯"><span id="sb-card-name" data-node="cardName"></span></button></h2>
+            <div class="sb-progress-row"><span><b data-node="points">0</b><span class="sb-divide">／</span><span data-node="size">18</span> 點</span>
+              <progress data-node="progress" max="18" value="0" aria-label="集點進度"></progress></div>
+          </div>
+        </div>
+        <div class="sb-perf" aria-hidden="true"></div>
+        <div class="sb-paper">
+          <div class="sb-grid" data-node="grid" role="group" aria-label="集點格，每排六格"></div>
+          <div class="sb-pages" data-node="pages" hidden><button type="button" data-node="prev">上一頁</button><span data-node="pageRange"></span><button type="button" data-node="next">下一頁</button></div>
+          <div class="sb-date" id="sb-stamp-detail" data-node="datePanel" hidden>
+            <span class="sb-date-copy" role="status" aria-label="蓋章日期"><b data-node="dateSlot"></b><span data-node="dateText"></span></span>
+            <p class="sb-reason-copy" data-node="dateReason"></p>
+            <button type="button" class="sb-edit-icon" data-node="dateEdit" aria-label="補寫原因" title="補寫原因"></button>
+            <button type="button" data-node="dateClose" aria-label="收起蓋章日期">×</button>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="sb-seal-action" data-node="sealAsk" aria-haspopup="dialog" hidden>封印卡片</button>
+    </main>
+    <main class="sb-diary" data-node="diary" aria-labelledby="sb-diary-title" hidden>
+      <header class="sb-diary-head"><h2 id="sb-diary-title" tabindex="-1">蓋章日記</h2><div class="sb-sort" role="group" aria-label="時間排序">
+        <button type="button" data-node="newest" aria-pressed="true">新到舊</button><button type="button" data-node="oldest" aria-pressed="false">舊到新</button></div></header>
+      <details class="sb-filter" data-node="filter">
+        <summary><span data-node="filterLabel">篩選卡片</span></summary>
+        <div class="sb-filter-tools">
+          <button type="button" class="sb-text-button" data-node="clearFilter">清除勾選</button>
+          <button type="button" class="sb-text-button" data-node="resetFilter">重設篩選</button>
+        </div>
+        <div data-node="filterChoices"></div>
+      </details>
+      <p class="sb-journal-total" data-node="total" aria-live="polite"></p>
+      <ol class="sb-timeline" data-node="timeline" aria-label="各張卡的蓋章紀錄"></ol>
+      <p class="sb-journal-empty" data-node="noEntries" hidden>還沒有蓋章紀錄。蓋下第一點後，就能在這裡回看。</p>
+    </main>
+    <main class="sb-reason-panel" data-node="composer" aria-labelledby="reason-title" hidden>
+      <h2 id="reason-title" data-node="reasonTitle" tabindex="-1">新增印章</h2>
+      <p class="sb-entry-meta" data-node="reasonMeta"></p>
+      <section class="sb-shortcuts" aria-labelledby="quick-title">
+        <div class="sb-quick-head">
+          <h3 id="quick-title">快捷輸入</h3>
+          <button type="button" class="sb-text-button" data-node="quickManage" aria-expanded="false" aria-controls="quick-panel">管理快捷詞</button>
+        </div>
+        <div class="sb-quick-chips" data-node="quickChips"></div>
+        <p class="sb-quick-empty" data-node="quickEmpty" hidden>目前沒有快捷詞。</p>
+        <div id="quick-panel" data-node="quickPanel" hidden>
+          <ul class="sb-quick-list" data-node="quickList"></ul>
+          <label for="quick-text" data-node="quickLabel">新增快捷詞</label>
+          <div class="sb-quick-fields">
+            <input id="quick-text" data-node="quickInput" type="text" autocomplete="off" placeholder="輸入常用的蓋章原因">
+            <button type="button" class="sb-quick-save" data-node="quickSave">新增</button>
+          </div>
+          <button type="button" class="sb-text-button" data-node="quickCancel" hidden>取消編輯</button>
+          <p class="sb-error" data-node="quickError" role="alert" hidden></p>
+        </div>
+      </section>
+      <label for="reason-text">蓋章原因 <small>選填</small></label>
+      <textarea id="reason-text" data-node="reasonInput" rows="7" placeholder="這次想記下什麼？"></textarea>
+      <p class="sb-error" data-node="reasonError" role="alert" hidden></p>
+      <div class="sb-actions"><button type="button" class="sb-press" data-node="reasonSave">確認蓋章</button><button type="button" class="sb-secondary" data-node="reasonCancel">取消</button></div>
+    </main>
+    <p class="sb-storage" data-node="storage" role="status" hidden></p>
+    <p class="sb-sr" data-node="announce" role="status" aria-live="polite" aria-atomic="true"></p>
+    <dialog class="sb-seal-dialog" data-node="sealDialog" aria-labelledby="sb-seal-title" aria-describedby="sb-seal-help">
+      <h2 id="sb-seal-title" data-node="sealTitle">封印卡片？</h2>
+      <p id="sb-seal-help">確認後，這張卡會移到「封存的記憶」，無法移回「使用中」。印章和日記都會保留。</p>
+      <div class="sb-delete-actions">
+        <button type="button" class="sb-secondary" data-node="sealCancel" autofocus>取消</button>
+        <button type="button" class="sb-press" data-node="sealConfirm">確認封印</button>
+      </div>
+    </dialog>
+    <nav class="sb-tabs" data-node="tabs" aria-label="頁面">
+      <a data-node="cardTab" href="#cards">集點卡</a>
+      <a data-node="diaryTab" href="#diary">蓋章日記</a>
+    </nav>
+  </div>
+</div>
+<script>const CARD_ICONS = [
+  ["fox","狐狸","M3 4.2 9.1 8a12 12 0 0 1 5.8 0L21 4.2l-1.2 9.5c-.6 3.1-4.8 5.6-7.8 7.4-3-1.8-7.2-4.3-7.8-7.4Z M4.7 12.6c2.8-.2 5.3 1.6 7.3 5.8 2-4.2 4.5-6 7.3-5.8 M8 12l1.1.6m5.8 0L16 12m-5.2 6.1h2.4"],
+  ["cat","貓咪","M4.2 9.3 4 4.4l5.1 2.4a10 10 0 0 1 5.8 0L20 4.4l-.2 4.9c.9 1.3 1.2 2.6 1 4.2-.5 4.1-4.2 6.5-8.8 6.5s-8.3-2.4-8.8-6.5c-.2-1.6.1-2.9 1-4.2Z M8 12.4h.2m7.6 0h.2m-5.2 2.4 1.2 1 1.2-1m-8.3.2-2.9-.4m3.1 2-2.7.5m16.7-2.1 2.9-.4m-3.1 2 2.7.5"],
+  ["rabbit","兔子","M7.4 11.5C4.9 7.5 5 2.4 7 2.3c1.7-.1 3.1 4.2 3.5 7.5a8 8 0 0 1 3 0c.4-3.3 1.8-7.6 3.5-7.5 2 .1 2.1 5.2-.4 9.2 1.6 1.2 2.6 2.8 2.6 4.4 0 3.3-3.3 5.6-7.2 5.6s-7.2-2.3-7.2-5.6c0-1.6 1-3.2 2.6-4.4Z M8.8 15h.2m6 0h.2m-4.2 2 1 .8 1-.8"],
+  ["paw","爪印","M7.1 14.5c1.8-1.2 2.1-4 4.9-4s3.1 2.8 4.9 4c3.4 2.4 2.2 6.4-.8 6.1-1.8-.2-2.8-1.1-4.1-1.1s-2.3.9-4.1 1.1c-3 .3-4.2-3.7-.8-6.1Z M4 7.5c-2.3 0-1.3 5 1 5s1.2-5-1-5Z M8.8 3.2c-2.3.2-1.9 5.6.2 5.6s2-5.8-.2-5.6Z M15.2 3.2c2.3.2 1.9 5.6-.2 5.6s-2-5.8.2-5.6Z M20 7.5c2.3 0 1.3 5-1 5s-1.2-5 1-5Z"],
+  ["spark","星光","M11 2.5c.8 5.7 2.7 7.6 8.5 8.5-5.8.8-7.7 2.7-8.5 8.5-.9-5.8-2.8-7.7-8.5-8.5C8.2 10.1 10.1 8.2 11 2.5Z M19 15.8c.3 1.9 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-.9 2.8-2.8Z"],
+  ["moon","月亮","M20.2 14.8A8.9 8.9 0 0 1 9.1 3.6a9.1 9.1 0 1 0 11.1 11.2Z M17.5 3.5v4m-2-2h4"],
+  ["sun","太陽","M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"],
+  ["cloud","雲朵","M6.8 18.8a4.7 4.7 0 0 1-.5-9.4 6.5 6.5 0 0 1 12.3-1.1 5.3 5.3 0 0 1-1.2 10.5Z"],
+  ["snow","雪花","M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7M9 3.8l3 2 3-2M9 20.2l3-2 3 2M3.8 10.2l3.2-1.5-.2-3.5m10.4 13.6-.2-3.5 3.2-1.5M3.8 13.8 7 15.3l-.2 3.5m10.4-13.6L17 8.7l3.2 1.5"],
+  ["mountain","山峰","M2.3 20 10.2 5l4.6 8.8 2.6-5L22 20Z M7.8 9.6l2.4 1.8 2.3-1.8"],
+  ["flower","花朵","M12 3.6c2.1-2.4 5.5-.3 4.6 3 3.4-.6 5 3.2 2.4 5.4 2.6 2.2 1 6-2.4 5.4.9 3.3-2.5 5.4-4.6 3-2.1 2.4-5.5.3-4.6-3-3.4.6-5-3.2-2.4-5.4-2.6-2.2-1-6 2.4-5.4-.9-3.3 2.5-5.4 4.6-3Z M14.4 12a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0Z"],
+  ["leaf","葉子","M4 15C2.3 5.8 11.4 4.4 20.7 3.8c-.5 9.6-2.7 17.3-10.6 16.2-2.2-.3-4.3-1.7-6.1-5Z M3 21 15.8 8.2M8.2 15.8l-.2-3.6m3.6.2 3.6.2"],
+  ["heart","愛心","M20.4 5.8a5.3 5.3 0 0 0-8.4 1 5.3 5.3 0 0 0-8.4-1c-3.5 4.1.2 8.4 2.9 11.1 1.8 1.8 3.8 3.3 5.5 4.4 1.7-1.1 3.7-2.6 5.5-4.4 2.7-2.7 6.4-7 2.9-11.1Z"],
+  ["gift","禮物","M3 8h18v4H3z M5 12v8.5h14V12M12 8v12.5M12 8S6 8.2 6 5.2C6 2.7 9.1 2 10.4 4.4L12 8Zm0 0s6 .2 6-2.8c0-2.5-3.1-3.2-4.4-.8L12 8Z"],
+  ["coffee","咖啡","M3.5 8.5h13v4.2a6.5 6.5 0 0 1-13 0z M16.5 9.5H19a2.6 2.6 0 0 1 0 5.2h-2.9M2 21h18M7 2.2v3m4-3v3"],
+  ["cake","蛋糕","M3 12h18v8.5H3z M3 15l2.2 1.2a2 2 0 0 0 1.9 0l1.6-.8a2 2 0 0 1 1.9 0l.5.3a2 2 0 0 0 1.9 0l.6-.3a2 2 0 0 1 1.9 0l1.6.8a2 2 0 0 0 1.9 0l2-1.2M6 12V8.5h12V12M12 8.5V5m0 0c-2.1-1.1-1.3-2.7 0-4 1.3 1.3 2.1 2.9 0 4Z"],
+  ["book","書本","M2.5 4.7c3.4-1.3 6.4-1 9.5 1.3 3.1-2.3 6.1-2.6 9.5-1.3v14.1c-3.4-1.3-6.4-1-9.5 1.3-3.1-2.3-6.1-2.6-9.5-1.3z M12 6v14"],
+  ["music","音符","M9 16.5V5.2L20 3v11.3M9 8.8l11-2.2M9 17.3c0 1.8-1.8 3.2-4 3.2-1.8 0-3-1-3-2.4 0-1.8 1.8-3.1 4-3.1 1.8 0 3 1 3 2.3Zm11-2.2c0 1.8-1.8 3.2-4 3.2-1.8 0-3-1-3-2.4 0-1.7 1.8-3.1 4-3.1 1.8 0 3 1 3 2.3Z"],
+  ["game","手把","M7.1 6.8h9.8c2.4 0 3.5 2.5 4.2 6.4.6 3.5.5 5.4-1.5 5.9-1.6.4-3.1-2.6-4.7-3.1H9.1c-1.6.5-3.1 3.5-4.7 3.1-2-.5-2.1-2.4-1.5-5.9.7-3.9 1.8-6.4 4.2-6.4Z M7.3 9.4v4.3m-2.1-2.2h4.3m6.1-1.1h.2m2 2.2h.2"],
+  ["camera","相機","M3 7h4.8l1.7-3h5l1.7 3H21v13H3Z M15.9 13.3a3.9 3.9 0 1 1-7.8 0 3.9 3.9 0 0 1 7.8 0Z M17.8 9.2h.6"],
+  ["case","行李箱","M5 5.5h14v14H5z M9 5.5V2.8h6v2.7M8.3 8.5v8m7.4-8v8M7 19.5V22m10-2.5V22"],
+  ["home","房屋","m2 11 10-8 10 8M5 9v11.5h14V9M10 20v-7h4v7"],
+  ["work","公事包","M3 7h18v13H3z M8.5 7V4h7v3M3 11.3c4.5 2.3 13.5 2.3 18 0M10 12.9v2.4h4v-2.4"],
+  ["flag","旗幟","M5 22V3.2c5.2-3.2 8 3.2 14 .4v10c-6 2.8-8.8-3.6-14-.4"]
+].map(([id, label, path]) => ({id, label, path}));
+const ICON_BY_ID = new Map(CARD_ICONS.map(icon => [icon.id, icon]));
+const PAGE_TILES = 5;
+function makeStampBookModel() {
+  const blankRevision = "0000000000000000-first";
+  const revisionPattern = /^\d{16}-[a-z0-9]+$/;
+  const validSize = size => Number.isSafeInteger(size) && size >= 6 && size % 6 === 0;
+  const dayFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"Asia/Taipei", year:"numeric", month:"2-digit", day:"2-digit"
+  });
+  function taipeiDay(instant) {
+    const p = Object.fromEntries(dayFormat.formatToParts(instant).map(part => [part.type, part.value]));
+    return Math.floor(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)) / 86400000);
+  }
+  function validDay(day) {
+    return Number.isSafeInteger(day) && Number.isFinite(new Date(day * 86400000).getTime());
+  }
+  // Each pair closes a run of stamps with the same calendar date.
+  // A missing tail or a null day means the earlier app recorded no date.
+  function stampRuns(card) {
+    if (!Array.isArray(card.days)) return [];
+    let end = 0;
+    for (const run of card.days) {
+      if (!Array.isArray(run) || run.length !== 2 || !Number.isSafeInteger(run[0]) ||
+          run[0] <= end || (run[1] !== null && !validDay(run[1]))) return [];
+      end = run[0];
+    }
+    return card.days;
+  }
+  function dateAt(card, slot) {
+    if (!Number.isSafeInteger(slot) || slot < 1 || slot > card.points) return null;
+    const run = stampRuns(card).find(pair => pair[0] >= slot);
+    return run ? run[1] : null;
+  }
+  function appendedDays(card, day) {
+    const runs = [];
+    for (const [end, value] of stampRuns(card)) {
+      if (!card.points) break;
+      runs.push([Math.min(end, card.points), value]);
+      if (end >= card.points) break;
+    }
+    const tail = runs.at(-1);
+    if (card.points > (tail?.[0] ?? 0)) {
+      if (tail && tail[1] === null) tail[0] = card.points;
+      else runs.push([card.points, null]);
+    }
+    const last = runs.at(-1);
+    if (last && last[1] === day) last[0] = card.points + 1;
+    else runs.push([card.points + 1, day]);
+    return runs;
+  }
+  function iconFor(book, card) {
+    const position = book.cards.findIndex(c => c.id === card.id);
+    return ICON_BY_ID.get(card.icon) || CARD_ICONS[Math.max(0, position) % CARD_ICONS.length];
+  }
+  function suggestedIcon(book) {
+    const used = new Set(book.cards.map((card, index) =>
+      (ICON_BY_ID.get(card.icon) || CARD_ICONS[index % CARD_ICONS.length]).id));
+    return CARD_ICONS.find(icon => !used.has(icon.id)) || CARD_ICONS[book.cards.length % CARD_ICONS.length];
+  }
+  function firstBook(revision=blankRevision) {
+    return {version:1,active:null,cards:[],selectedAt:revision};
+  }
+  function quickReasons(book) {
+    const list=book.quickReasons ?? [];
+    if (!Array.isArray(list)) return list;
+    return list.filter(q=>!(q?.id==="default-late" && q.text==="遲到") &&
+      !(q?.id==="default-customer" && q.text==="白痴客人"));
+  }
+  function changeShortcut(book, action, revision) {
+    const choices = quickReasons(book);
+    const item = choices.find(choice => choice.id === action.id);
+    if (!["add","edit","remove"].includes(action.op)) throw Error("無法辨識這個快捷詞操作。");
+    if (action.op !== "add" && (!item || item.text !== action.expectedText)) {
+      throw Error("這個快捷詞剛有變更，請確認清單後再試一次。");
+    }
+    if (action.op === "remove") {
+      return {...book, quickReasons:choices.filter(choice => choice.id !== item.id)};
+    }
+    const text = typeof action.text === "string" ? action.text.trim() : "";
+    if (!text) throw Error("請輸入快捷詞。");
+    if (choices.some(choice => choice.text === text && (action.op === "add" || choice.id !== item.id))) {
+      throw Error("清單裡已經有這個快捷詞。");
+    }
+    const updated = action.op === "add"
+      ? [...choices, {id:"quick-" + revision, text}]
+      : choices.map(choice => choice.id === item.id ? {...choice, text} : choice);
+    return {...book, quickReasons:updated};
+  }
+  function read(value) {
+    if (!value || value.version !== 1 || !Array.isArray(value.cards) ||
+        typeof value.selectedAt !== "string" || !revisionPattern.test(value.selectedAt)) return null;
+    if (value.deletedIds !== undefined && (!Array.isArray(value.deletedIds) ||
+        !value.deletedIds.every(id => typeof id === "string" && id.length))) return null;
+    const ids = new Set();
+    for (const c of value.cards) {
+      if (!c || typeof c.id !== "string" || !c.id || ids.has(c.id) ||
+          typeof c.name !== "string" || !c.name.trim() || !validSize(c.size) ||
+          !Number.isSafeInteger(c.points) || c.points < 0 || c.points > c.size ||
+          typeof c.changed !== "string" || !revisionPattern.test(c.changed) ||
+          (c.archived !== undefined && typeof c.archived !== "boolean")) return null;
+      ids.add(c.id);
+    }
+    return (ids.size ? ids.has(value.active) : value.active === null) ? value : null;
+  }
+  function nextRevision(book, time, salt) {
+    let last = Number(book.selectedAt.slice(0, 16));
+    for (const card of book.cards) last = Math.max(last, Number(card.changed.slice(0, 16)));
+    return String(Math.max(last + 1, time)).padStart(16, "0") + "-" + salt;
+  }
+  function fieldError(name, size, points) {
+    if (typeof name !== "string" || !name.trim()) return "請幫這張卡取個名字。";
+    if (!validSize(size)) return "格數請填 6 的正整數倍，例如 6、12 或 18。";
+    if (size < points) return "這張卡已蓋 " + points + " 點，請至少保留 " + (Math.ceil(points / 6) * 6) + " 格。";
+    return "";
+  }
+  function snapshot(book) {
+    return JSON.stringify([book.selectedAt,book.cards.map(c=>[c.id,c.changed]),quickReasons(book)]);
+  }
+  function backupValid(b) {
+    if (!read(b) || !Array.isArray(quickReasons(b)) || !quickReasons(b).every(q=>q && typeof q.id==="string" && typeof q.text==="string" && q.text.trim())) return false;
+    return b.cards.every(c => (!c.archived || c.points===c.size) && c.points<=1000000 &&
+      (c.days===undefined || (Array.isArray(c.days) && stampRuns(c).length===c.days.length && (!c.days.length || c.days.at(-1)[0]<=c.points))) &&
+      (c.entries===undefined || (c.entries && typeof c.entries==="object" && !Array.isArray(c.entries) &&
+        Object.entries(c.entries).every(([k,e])=>/^[1-9][0-9]*$/.test(k) && Number(k)<=c.points && e &&
+          typeof e.id==="string" && typeof e.reason==="string" && typeof e.rev==="string" &&
+          (e.at===null || (Number.isSafeInteger(e.at) && Number.isFinite(new Date(e.at).getTime())))))));
+  }
+  function change(book, action, revision) {
+    if (action.kind==="reset" || action.kind==="restore") {
+      if (action.confirmed!==true || action.expected!==snapshot(book)) throw Error("資料已變更，請重新確認。");
+      if (action.kind==="reset") return firstBook(revision);
+      if (!backupValid(action.book)) throw Error("備份檔格式不符，未覆蓋原有資料。");
+      return {...action.book,selectedAt:revision,cards:action.book.cards.map(c=>({...c,changed:revision}))};
+    }
+    if (action.kind === "shortcut") return changeShortcut(book, action, revision);
+    const card = book.cards.find(item => item.id === action.id);
+    if (action.kind === "create" || action.kind === "edit") {
+      if (action.kind === "edit" && !card) throw Error("找不到這張卡，請回卡夾再試一次。");
+      if (card && action.expectedRevision && card.changed !== action.expectedRevision) {
+        throw Error("這張卡剛有變更，請重新開啟卡片編輯。");
+      }
+      if (action.kind === "edit" && card.archived && action.size !== card.size) throw Error("已封存的卡片無法變更格數。");
+      const issue = fieldError(action.name, action.size, card ? card.points : 0);
+      if (issue) throw Error(issue);
+      const name = action.name.trim();
+      const icon = ICON_BY_ID.get(action.icon) || (card ? iconFor(book, card) : suggestedIcon(book));
+      if (action.kind === "create") {
+        const id = "card-" + revision;
+        const added = {id, name, icon:icon.id, size:action.size, points:0, changed:revision};
+        return {...book, active:id, selectedAt:revision, cards:[...book.cards, added]};
+      }
+      return {...book, active:card.archived ? book.active : card.id, selectedAt:revision, cards:book.cards.map(entry =>
+        entry.id === card.id ? {...entry, name, icon:icon.id, size:action.size, changed:revision} : entry)};
+    }
+    if (!card) throw Error("這張卡已移除，請回卡夾查看。");
+    if (action.kind === "archive") {
+      if (card.archived) throw Error("這張卡已在「封存的記憶」。");
+      if (card.points !== card.size) throw Error("集滿所有格子後才能封印卡片。");
+      if (action.confirmed !== true || action.expectedRevision !== card.changed) throw Error("請重新確認要封印的卡片。");
+      const updated = updateCard(book, card, {archived:true, changed:revision});
+      if (book.active !== card.id) return updated;
+      const next = updated.cards.find(item => !item.archived);
+      return {...updated, active:next?.id ?? card.id, selectedAt:revision};
+    }
+    if (action.kind === "delete") {
+      if (card.changed !== action.expectedRevision) throw Error("這張卡剛有變更，請再確認一次。");
+      const position = book.cards.indexOf(card);
+      const cards = book.cards.filter(entry => entry.id !== card.id).map(entry =>
+        ICON_BY_ID.has(entry.icon) ? entry : {...entry, icon:iconFor(book, entry).id});
+      const neighbor = cards.slice(position).find(c => !c.archived) || cards.find(c => !c.archived) || cards[position] || cards[position - 1];
+      const active = book.active === card.id ? neighbor?.id ?? null : book.active;
+      return {...book, cards, active, selectedAt:revision, deletedIds:[...(book.deletedIds || []), card.id].sort()};
+    }
+    if (action.kind === "select") {
+      if (card.archived) throw Error("請到「封存的記憶」查看這張卡。");
+      return book.active === card.id ? book : {...book, active:card.id, selectedAt:revision};
+    }
+    if (action.kind === "reason") {
+      if (!Number.isSafeInteger(action.slot) || action.slot < 1 || action.slot > card.points) {
+        throw Error("找不到這個印章，請重新開啟卡片。");
+      }
+      const entry = entryFor(card, action.slot);
+      if (entry.id !== action.entryId || action.expectedReasonRevision !== entry.rev) {
+        throw Error("這筆紀錄已變更，請保留想寫的文字，再重新開啟紀錄。");
+      }
+      if (typeof action.reason !== "string") throw Error("請輸入有效的文字。");
+      if (entry.reason === action.reason) return book;
+      const entries = {...card.entries, [action.slot]:{...entry, reason:action.reason, rev:revision}};
+      return updateCard(book, card, {entries, changed:revision});
+    }
+    if (action.kind !== "stamp") throw Error("無法辨識這個操作。");
+    if (card.archived) throw Error("這張卡已封印。");
+    if (action.expected !== card.points) throw Error("點數剛有變更，請重新確認要操作的點位。");
+    const points = card.points + 1;
+    if (points > card.size) throw Error("這張卡已集滿。");
+    if (!Number.isSafeInteger(action.at) || !Number.isFinite(new Date(action.at).getTime()) ||
+        typeof action.reason !== "string") throw Error("無法讀取這次的蓋章紀錄。");
+    const previous = card.points ? entryFor(card, card.points).id : null;
+    if (previous !== action.previousId) throw Error("這張卡的上一點已變更，請重新蓋章。");
+    const entries = {...card.entries, [points]:{id:revision, rev:revision, at:action.at, reason:action.reason}};
+    return updateCard(book, card, {points, days:appendedDays(card, taipeiDay(action.at)), entries, changed:revision});
+  }
+  function updateCard(book, card, patch) {
+    return {...book, cards:book.cards.map(item => item.id === card.id ? {...item, ...patch} : item)};
+  }
+  function entryFor(card, slot) {
+    return card.entries?.[slot] || {id:"legacy-" + card.id + "-" + slot, rev:null, at:null, reason:""};
+  }
+  function includedInJournal(card, cardIds) {
+    return cardIds == null ? !card.archived : cardIds.has(card.id);
+  }
+  function journal(book, order, cardIds) {
+    const rows = [];
+    for (const card of book.cards) {
+      if (!includedInJournal(card, cardIds)) continue;
+      const runs = stampRuns(card);
+      let runIndex = 0;
+      for (let slot = 1; slot <= card.points; slot++) {
+        while (runIndex < runs.length && slot > runs[runIndex][0]) runIndex++;
+        const day = runIndex < runs.length ? runs[runIndex][1] : null;
+        rows.push({card, slot, day, entry:entryFor(card, slot)});
+      }
+    }
+    const direction = order === "oldest" ? 1 : -1;
+    return rows.sort((a, b) => {
+      if ((a.day === null) !== (b.day === null)) return a.day === null ? 1 : -1;
+      if (a.day !== b.day) return (a.day - b.day) * direction;
+      if (a.entry.at !== b.entry.at) {
+        if (a.entry.at === null) return -direction;
+        if (b.entry.at === null) return direction;
+        return (a.entry.at - b.entry.at) * direction;
+      }
+      if (a.card.id !== b.card.id) return a.card.id < b.card.id ? -1 : 1;
+      return (a.slot - b.slot) * direction;
+    });
+  }
+  return {snapshot,backupValid,firstBook, read, nextRevision, fieldError, change, taipeiDay, dateAt, iconFor, suggestedIcon, entryFor, journal, includedInJournal, quickReasons};
+}
+
+// Local file edition. No remote storage or network requests.
+async function localBook(path,options={}) {
+  const model=makeStampBookModel();
+  const key="offwork.local.v1";
+  const transact=()=>{
+    const raw=localStorage.getItem(key);
+    let book=raw===null?model.firstBook():model.read(JSON.parse(raw));
+    if (!book) throw Error("本機資料無法讀取，請勿清除瀏覽器資料。");
+    if (path==="/api/action") {
+      const {opId,action}=JSON.parse(options.body);
+      try {
+        book=model.change(book,action,model.nextRevision(book,Date.now(),opId.replaceAll("-","")));
+      } catch(err) {return Response.json({book,message:err.message},{status:409});}
+    }
+    if (raw===null || options.body) {
+      try {localStorage.setItem(key,JSON.stringify(book));}
+      catch {throw Error("本機無法儲存，請確認瀏覽器權限及可用空間。");}
+    }
+    return Response.json({book});
+  };
+  return navigator.locks ? navigator.locks.request(key,transact) : transact();
+}
+
+function startStampBook(root, model, win, doc, initial) {
+  const nodes = {};
+  root.querySelectorAll("[data-node]").forEach(el => { nodes[el.dataset.node] = el; });
+  const slotsPerPage = 36;
+  let editing = null;
+  let draft = null;
+  let quickEditing = null;
+  let lastQuickEnd = null;
+  let busy = false;
+  let refreshVersion = 0;
+  let book = initial;
+  function currentSection() {
+    if (win.location.hash === "#diary") return "diary";
+    if (win.location.hash === "#cards") return "cards";
+    return win.location.pathname.replace(/\/$/,"") === "/diary" ? "diary" : "cards";
+  }
+  let section = currentSection();
+  let order = "newest";
+  let showingArchive = false;
+  let archiveId = null;
+  let sealRequest = null;
+  let journalIds = null;
+  try { if (win.localStorage.getItem("offwork.journal.order") === "oldest") order = "oldest"; } catch {}
+  function walletCards() { return book.cards.filter(card => Boolean(card.archived) === showingArchive); }
+  function active(cards = walletCards()) {
+    const id = showingArchive ? archiveId : book.active;
+    return cards.find(card => card.id === id) || cards[0];
+  }
+  function pageAtPoint(card) { return card ? Math.floor(Math.min(card.points, card.size - 1) / slotsPerPage) : 0; }
+  let gridPage = pageAtPoint(active());
+  function activeWalletPage() {
+    const cards = walletCards();
+    return Math.max(0, Math.floor(cards.indexOf(active(cards)) / PAGE_TILES));
+  }
+  let walletPage = activeWalletPage();
+  let inspected = 0;
+
+  function element(tag, css, label) {
+    const el = doc.createElement(tag);
+    if (css) el.className = css;
+    if (label !== undefined) el.textContent = label;
+    return el;
+  }
+  function decoration(css, text) {
+    const part = element("span", css, text);
+    part.setAttribute("aria-hidden", "true");
+    return part;
+  }
+  function drawing(pathData) {
+    const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.65");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("aria-hidden", "true");
+    const path = doc.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", pathData);
+    svg.append(path);
+    return svg;
+  }
+  function tile(icon, label, selected) {
+    const button = element("button", "sb-tile");
+    button.type = "button";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-pressed", String(selected));
+    button.append(drawing(icon.path));
+    return button;
+  }
+  function fillStrip(container, cells) {
+    while (cells.length < PAGE_TILES) cells.push(decoration("sb-empty"));
+    container.replaceChildren(...cells);
+  }
+  function updateTurn(button, page, pages, name) {
+    button.disabled = pages <= 1;
+    button.classList.toggle("returns-first", pages > 1 && page + 1 === pages);
+    const label = pages <= 1 ? name + "只有一頁" : page + 1 === pages ?
+      "回到" + name + "第一頁" : name + "下一頁，第 " + (page + 2) + " 頁";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  function focus(el) {
+    try { el.focus({preventScroll:true}); }
+    catch { el.focus(); }
+  }
+  function warn(message) {
+    nodes.storage.textContent = message;
+    nodes.storage.hidden = !message;
+  }
+  function announce(text) { nodes.announce.textContent = text; }
+  function labelEdit(button, reason) {
+    const label = reason ? "編輯原因" : "補寫原因";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+  const pencilPath = "M14.8 5.2l4 4M4 20l4.6-1 12-12a1.6 1.6 0 0 0 0-2.3l-1.3-1.3a1.6 1.6 0 0 0-2.3 0l-12 12L4 20z";
+  nodes.dateEdit.append(drawing(pencilPath));
+  nodes.editCard.append(drawing(pencilPath));
+  nodes.settings.append(drawing("M10 2h4l.6 2.5 1.9.8 2.2-1.2 2.8 3-1.3 2.2.7 1.7 2.1.5v3l-2.4.6-.8 1.8 1.1 2-2.8 2.6-2.1-1.3-1.8.7L14 23h-4l-.6-2.4-1.9-.8-2.1 1.1-2.6-2.8L4 16l-.8-1.9L1 13.5v-3l2.4-.6.8-1.9-1.1-2L6 3.4l2 1.3 1.6-.6ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"));
+  const palettes=[
+    ["mist","霧藍","#345f80","#c1d9e8","#ffdfb6"],
+    ["rose","櫻花粉","#963f5b","#f6c4d4","#ffe1bd"],
+    ["iris","藤花紫","#684579","#dac5e9","#ebd4c5"],
+    ["mocha","玫瑰摩卡","#684551","#ceacb5","#f6e3c9"],
+    ["slate","銀灰藍","#485369","#bdc9da","#dfc6ab"],
+    ["tea","抹茶綠","#525f32","#d0daaa","#efc994"],
+    ["prism","彩虹糖","#755390","#efbbcd","#ffda9b"],
+    ["night","墨黑","#303034","#97979f","#e6e6e8"]
+  ];
+  const page=doc.documentElement;
+  const pref=k=>{try{return win.localStorage.getItem("offwork."+k)}catch{return null}};
+  const savePref=(k,v)=>{try{win.localStorage.setItem("offwork."+k,v)}catch{}};
+  function chooseTheme(key) {
+    const [id,,base,tint,gold]=palettes.find(p=>p[0]===key)||palettes[0];
+    page.dataset.theme=id;
+    page.style.setProperty("--base",base);
+    page.style.setProperty("--tint",id==="night"?"#3b3b41":tint);
+    page.style.setProperty("--gold",gold);
+    doc.querySelector('meta[name="theme-color"]').content=id==="night"?"#161618":tint;
+    doc.querySelector('meta[name="color-scheme"]').content=id==="night"?"only dark":"only light";
+    for(const b of nodes.swatches.children) b.setAttribute("aria-pressed",String(b.dataset.key===id));
+    savePref("theme",id);
+  }
+  for(const [key,name,base,tint] of palettes){
+    const b=element("button","sb-swatch");
+    b.dataset.key=key;
+    b.setAttribute("aria-label",name);
+    b.style.setProperty("--sample-light",key==="prism"?"#ffc49e":tint);
+    b.style.setProperty("--sample-dark",key==="prism"?"#9982ce":base);
+    b.onclick=()=>chooseTheme(key);
+    nodes.swatches.append(b);
+  }
+  chooseTheme(pref("theme"));
+  function showGuide(reset=false){
+    nodes.resetDone.hidden=!reset;
+    nodes.guide.showModal();
+    nodes.guide.scrollTop=0;
+    savePref("guideSeen","1");
+  }
+  nodes.help.onclick=()=>showGuide();
+  nodes.closeGuide.onclick=()=>nodes.guide.close();
+  if(!pref("guideSeen")) win.queueMicrotask(()=>showGuide());
+  let pending=null, working=false;
+  const info = text => nodes.notice.textContent=text;
+  function preferences() {
+    nodes.naming.hidden=true;
+    pending=null;
+    nodes.options.hidden=false;
+    nodes.review.hidden=true;
+    nodes.file.value="";
+    info("");
+  }
+  function lockPrefs(value) {
+    working=value;
+    for (const btn of nodes.prefs.querySelectorAll("button")) btn.disabled=value;
+  }
+  nodes.settings.onclick=()=>{if (!busy) {preferences(); nodes.prefs.showModal();}};
+  nodes.prefs.oncancel=e=>{if (working) e.preventDefault();};
+  nodes.exitPrefs.onclick=()=>nodes.prefs.close();
+  nodes.prefs.onclose=preferences;
+  nodes.keep.onclick=preferences;
+  function review(kind,data) {
+    const reset=kind==="reset";
+    pending={kind,book:data,expected:model.snapshot(book),confirmed:!reset};
+    nodes.options.hidden=true;
+    nodes.review.hidden=false;
+    nodes.toBackup.hidden=!reset;
+    nodes.apply.classList.remove("final-reset");
+    nodes.details.textContent=reset ? "確定要重製嗎？使用中與封存的卡片、全部蓋章日記及快捷詞都會清空。此操作無法撤回，建議先備份。" :
+      "備份內有 "+data.cards.length+" 張卡片、"+data.cards.reduce((n,c)=>n+c.points,0)+" 筆日記。\n復原會覆蓋目前所有卡片、日記及快捷詞。確定要繼續嗎？";
+    nodes.apply.textContent=reset?"確認重製":"確認復原";
+    info("");
+    nodes.keep.focus();
+  }
+  nodes.toBackup.onclick=()=>{preferences();nodes.backup.onclick();};
+  nodes.reset.onclick=()=>review("reset");
+  nodes.apply.onclick=async()=>{
+    if (!pending || working) return;
+    if (pending.kind==="reset" && !pending.confirmed) {
+      nodes.details.textContent="最後確認：真的要清空所有紀錄嗎？\n重製後無法撤銷。沒有備份的卡片和日記將永久消失，無法復原。";
+      nodes.toBackup.hidden=true;
+      nodes.apply.textContent="永久清空";
+      nodes.apply.classList.add("final-reset");
+      nodes.keep.focus();
+      pending.confirmed=true;
+      return;
+    }
+    const action=pending;
+    lockPrefs(true);
+    info("儲存中…");
+    try {
+      if (await submit(action)) {
+        preferences();
+        if (action.kind==="reset") {
+          nodes.prefs.close();
+          showGuide(true);
+        } else info("復原完成。");
+      } else {
+        const message=nodes.notice.textContent;
+        preferences(); info(message);
+      }
+    } finally {lockPrefs(false);}
+  };
+  async function digest(data) {
+    const bytes=new TextEncoder().encode(JSON.stringify(data));
+    const hash=await win.crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  nodes.backup.onclick=()=>{
+    info("");
+    nodes.options.hidden=true;
+    nodes.naming.hidden=false;
+    const now=new Date(Date.now()+8*3600000);
+    nodes.filename.value="離職集點卡-"+now.toISOString().slice(0,19).replace("T","-").replaceAll(":","");
+    nodes.filename.focus();
+    nodes.filename.select();
+  };
+  nodes.backPrefs.onclick=preferences;
+  nodes.filename.oninput=()=>info("");
+  nodes.filename.onkeydown=e=>{
+    if (e.key==="Enter" && !e.isComposing && !working) nodes.downloadNow.click();
+  };
+  nodes.downloadNow.onclick=async()=>{
+    const name=nodes.filename.value.trim().replace(/(?:\.json)+$/i,"").trim();
+    if (!name || /[\\/:*?"<>|\x00-\x1f]|\.$/.test(name)) {
+      info("請輸入有效檔名，避免斜線、冒號等特殊符號。");return;
+    }
+    nodes.filename.value=name;
+    nodes.filename.disabled=true;
+    lockPrefs(true); info("正在建立備份…");
+    try {
+      const res=await localBook("/api/book",{cache:"no-store"});
+      const data=(await res.json()).book;
+      if (!res.ok || !model.backupValid(data)) throw Error();
+      const saved=new Date().toISOString();
+      const file=JSON.stringify({format:"offwork-v1",saved,book:data,checksum:await digest(data)});
+      const blob=new Blob([file],{type:"application/json"});
+      const a=doc.createElement("a");
+      a.download=name+".json";
+      const url=URL.createObjectURL(blob);
+      a.href=url;
+      nodes.prefs.append(a);
+      try {a.click(); info("已開始下載");}
+      finally {a.remove(); win.setTimeout(()=>URL.revokeObjectURL(url),60000);}
+    } catch {info("備份失敗，請確認本機儲存權限。");}
+    finally {nodes.filename.disabled=false;lockPrefs(false);}
+  };
+  nodes.restore.onclick=()=>{info("");nodes.file.value="";nodes.file.click();};
+  nodes.file.onchange=async()=>{
+    const file=nodes.file.files[0];
+    if (!file) return;
+    lockPrefs(true); info("正在檢查備份…");
+    try {
+      const data=JSON.parse(await file.text());
+      if (data.format!=="offwork-v1" || !model.backupValid(data.book) || data.checksum!==await digest(data.book)) throw Error();
+      lockPrefs(false); review("restore",data.book);
+    } catch {info("無法讀取備份，請選擇完整的離職集點卡 JSON 檔。原有紀錄未變更。");}
+    finally {lockPrefs(false);}
+  };
+  function renderDate(card) {
+    for (const slot of nodes.grid.querySelectorAll(".is-filled")) {
+      slot.setAttribute("aria-expanded", String(Number(slot.dataset.slot) === inspected));
+    }
+    nodes.datePanel.hidden = inspected === 0;
+    if (!inspected) return;
+    nodes.dateSlot.textContent = "第 " + inspected + " 格";
+    nodes.dateText.textContent = dateLabel(model.dateAt(card, inspected), model.entryFor(card, inspected).at);
+    const reason = model.entryFor(card, inspected).reason;
+    nodes.dateReason.textContent = reason || "尚未填寫原因";
+    nodes.dateReason.classList.toggle("is-blank", !reason);
+    labelEdit(nodes.dateEdit, reason);
+  }
+  function renderGrid(card, stampedAt) {
+    const lastPage = Math.ceil(card.size / slotsPerPage) - 1;
+    gridPage = Math.min(Math.max(0, gridPage), lastPage);
+    const first = gridPage * slotsPerPage + 1;
+    const last = Math.min(first + slotsPerPage - 1, card.size);
+    const cells = [];
+    for (let number = first; number <= last; number++) {
+      const filled = number <= card.points;
+      const next = number === card.points + 1;
+      const gift = filled && number % 6 === 0;
+      const label = "第 " + number + " 格" + (gift ? "，禮物章" : "") +
+        (next ? "，點一下蓋章" : filled ? "，已蓋章，查看日期與原因" : "，尚未蓋章");
+      const slot = element(next || filled ? "button" : "span", "sb-cell");
+      slot.dataset.slot = String(number);
+      slot.setAttribute("aria-label", label);
+      if (next || filled) slot.type = "button";
+      if (next) {
+        slot.classList.add("is-next");
+        slot.addEventListener("click", () => openReason(card, number, true));
+      } else if (filled) {
+        slot.classList.add("is-filled");
+        slot.setAttribute("aria-controls", "sb-stamp-detail");
+        slot.addEventListener("click", () => {
+          inspected = inspected === number ? 0 : number;
+          renderDate(card);
+        });
+      } else slot.setAttribute("role","img");
+      if (number === stampedAt) slot.classList.add("sb-just");
+      const disc = decoration("sb-disc");
+      if (gift) disc.append(drawing(ICON_BY_ID.get("gift").path));
+      else if (filled) disc.append(decoration("sb-flower","✿"));
+      else if (next) disc.append(decoration("sb-plus-mark","＋"));
+      else disc.append(decoration("sb-dimple"));
+      const seq = decoration("sb-no", String(number).padStart(2, "0"));
+      slot.append(disc, seq);
+      cells.push(slot);
+    }
+    nodes.grid.replaceChildren(...cells);
+    if (inspected < first || inspected > last || inspected > card.points) inspected = 0;
+    renderDate(card);
+    nodes.pages.hidden = lastPage === 0;
+    nodes.prev.disabled = gridPage <= 0;
+    nodes.next.disabled = gridPage >= lastPage;
+    nodes.pageRange.textContent = "第 " + first + "–" + last + " 格";
+  }
+  function renderList() {
+    const cards = walletCards();
+    const current = active(cards);
+    const pages = Math.max(1, Math.ceil(cards.length / PAGE_TILES));
+    walletPage = Math.min(walletPage, pages - 1);
+    nodes.usingView.setAttribute("aria-pressed", String(!showingArchive));
+    nodes.archivedView.setAttribute("aria-pressed", String(showingArchive));
+    nodes.walletStrip.hidden = !cards.length;
+    const start = walletPage * PAGE_TILES;
+    const choices = cards.slice(start, start + PAGE_TILES).map(card => {
+      const icon = model.iconFor(book, card);
+      const item = tile(icon, card.name + "，" + icon.label + "，已集 " + card.points + " 點，共 " + card.size + " 格", card.id === current.id);
+      item.dataset.cardId = card.id;
+      item.addEventListener("click", () => {
+        if (!showingArchive) { submit({kind:"select",id:card.id}); return; }
+        archiveId = card.id;
+        showWallet(true);
+        focus(nodes.list.querySelector('[aria-pressed="true"]'));
+      });
+      return item;
+    });
+    fillStrip(nodes.list, choices);
+    updateTurn(nodes.walletNext, walletPage, pages, "卡夾");
+  }
+  function showWallet(archived) {
+    showingArchive = archived;
+    inspected = 0;
+    gridPage = pageAtPoint(active());
+    walletPage = activeWalletPage();
+    render();
+  }
+  function renderPicker() {
+    const draft = editing;
+    const pages = Math.ceil(CARD_ICONS.length / PAGE_TILES);
+    const start = draft.iconPage * PAGE_TILES;
+    const choices = CARD_ICONS.slice(start, start + PAGE_TILES).map(icon => {
+      const item = tile(icon, icon.label, icon.id === draft.icon);
+      item.classList.add("sb-picker-tile");
+      item.append(decoration("sb-icon-caption", icon.label));
+      item.addEventListener("click", () => {
+        draft.icon = icon.id;
+        Array.from(nodes.iconChoices.querySelectorAll("button")).forEach(b => b.setAttribute("aria-pressed", String(b === item)));
+        nodes.pickedName.textContent = icon.label;
+      });
+      return item;
+    });
+    fillStrip(nodes.iconChoices, choices);
+    nodes.pickedName.textContent = ICON_BY_ID.get(draft.icon).label;
+    nodes.iconPageLabel.textContent = (draft.iconPage + 1) + " / " + pages;
+    updateTurn(nodes.iconNext, draft.iconPage, pages, "圖示");
+  }
+  function render(stampedAt) {
+    layout();
+    if (section === "diary" && !draft) { renderFilter(); renderJournal(); }
+    const card = active();
+    nodes.emptyWallet.hidden = !!card;
+    nodes.ticket.hidden = !card;
+    nodes.sealAsk.hidden = !card || !!card.archived || card.points !== card.size;
+    renderList();
+    if (!card) {
+      nodes.emptyTitle.textContent = showingArchive ? "還沒有封存的記憶" : "還沒有使用中的卡片";
+      nodes.emptyHelp.textContent = showingArchive ? "集滿一張卡後，點「封印卡片」就會收進這裡。" : "點上方的「＋」新增卡片。";
+      inspected = 0;
+      nodes.grid.replaceChildren();
+      renderDate(null);
+      return;
+    }
+    nodes.cardName.textContent = card.name;
+    nodes.editCard.setAttribute("aria-label", card.name + "，點選以編輯");
+    nodes.seal.replaceChildren(drawing(model.iconFor(book, card).path));
+    nodes.points.textContent = String(card.points);
+    nodes.size.textContent = String(card.size);
+    nodes.progress.max = card.size;
+    nodes.progress.value = card.points;
+    nodes.progress.setAttribute("aria-valuetext", "已集 " + card.points + " 點，共 " + card.size + " 格");
+    renderGrid(card, stampedAt);
+  }
+  const weekdays = "日一二三四五六";
+  const clock = new Intl.DateTimeFormat("zh-TW", {timeZone:"Asia/Taipei", hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
+  function dateLabel(day, at) {
+    if (day === null) return "日期未記錄";
+    const date = new Date(day * 86400000);
+    return date.toISOString().slice(0, 10).replace(/-/g, "/") + "（週" + weekdays[date.getUTCDay()] + "）" +
+      (at == null ? "" : " " + clock.format(at));
+  }
+  function layout() {
+    nodes.settings.hidden=!!editing || !!draft;
+    const cardEditor = !!editing;
+    nodes.tabs.hidden = !!draft || cardEditor;
+    nodes.editor.hidden = !cardEditor;
+    nodes.home.hidden = !!draft || cardEditor || section !== "cards";
+    nodes.diary.hidden = !!draft || cardEditor || section !== "diary";
+    nodes.composer.hidden = !draft;
+    for (const [tab, value] of [[nodes.cardTab,"cards"],[nodes.diaryTab,"diary"]]) {
+      if (value === section) tab.setAttribute("aria-current","page");
+      else tab.removeAttribute("aria-current");
+    }
+  }
+  function openReason(card, slot, adding) {
+    if (busy || draft || !card || slot < 1 || slot > card.size) return;
+    const entry = adding ? null : model.entryFor(card,slot);
+    const at = adding ? Date.now() : entry.at;
+    draft = {id:card.id, slot, adding, at, expected:card.points, entry,
+      previousId:card.points ? model.entryFor(card,card.points).id : null,
+      scrollY:win.scrollY, originalFocus:doc.activeElement};
+    nodes.reasonTitle.textContent = adding ? "新增印章" : entry.reason ? "編輯蓋章原因" : "補寫蓋章原因";
+    nodes.reasonMeta.textContent = card.name + " · 第 " + slot + " 點　" +
+      dateLabel(adding ? model.taipeiDay(at) : model.dateAt(card,slot), at);
+    nodes.reasonInput.value = entry?.reason || "";
+    const end = nodes.reasonInput.value.length;
+    nodes.reasonInput.setSelectionRange(end, end);
+    lastQuickEnd = null;
+    manageShortcuts(false);
+    nodes.reasonSave.textContent = adding ? "確認蓋章" : "儲存原因";
+    nodes.reasonError.hidden = true;
+    warn("");
+    layout();
+    win.scrollTo(0, 0);
+    focus(nodes.reasonTitle);
+  }
+  function closeReason(restore = true) {
+    if (!draft) return;
+    const old = draft;
+    draft = null;
+    nodes.reasonInput.value = "";
+    nodes.reasonError.hidden = true;
+    layout();
+    if (restore) {
+      const target = old.originalFocus?.isConnected ? old.originalFocus :
+        section === "diary" ? nodes.diaryTab : nodes.grid.querySelector('[data-slot="' + old.slot + '"]') || nodes.cardTab;
+      focus(target);
+      win.scrollTo(0, old.scrollY);
+    }
+  }
+  function insertShortcut(text) {
+    const input = nodes.reasonInput;
+    const end = input.selectionEnd ?? input.value.length;
+    const join = input.selectionStart === end && end === lastQuickEnd ? "、" : "";
+    input.setRangeText(join + text, end, end, "end");
+    lastQuickEnd = input.selectionEnd;
+    announce("已插入「" + text + "」。");
+  }
+  function setQuickEdit(choice, text = choice?.text || "") {
+    quickEditing = choice;
+    nodes.quickLabel.textContent = choice ? "編輯快捷詞" : "新增快捷詞";
+    nodes.quickSave.textContent = choice ? "儲存" : "新增";
+    nodes.quickCancel.hidden = !choice;
+    nodes.quickInput.value = text;
+  }
+  function manageShortcuts(open) {
+    nodes.quickPanel.hidden = !open;
+    nodes.quickChips.hidden = open;
+    nodes.quickManage.textContent = open ? "完成" : "管理快捷詞";
+    nodes.quickManage.setAttribute("aria-expanded", String(open));
+    nodes.quickError.hidden = true;
+    setQuickEdit(null);
+    renderShortcuts();
+  }
+  function renderShortcuts() {
+    const choices = model.quickReasons(book);
+    nodes.quickEmpty.hidden = choices.length > 0;
+    const chips = doc.createDocumentFragment();
+    const rows = doc.createDocumentFragment();
+    for (const choice of choices) {
+      if (nodes.quickPanel.hidden) {
+        const chip = element("button", "", choice.text);
+        chip.type = "button";
+        chip.addEventListener("pointerdown", event => {
+          if (doc.activeElement === nodes.reasonInput && event.button === 0) event.preventDefault();
+        });
+        chip.addEventListener("click", () => insertShortcut(choice.text));
+        chips.append(chip);
+      } else {
+        const row = element("li");
+        const edit = element("button", "", "編輯");
+        const remove = element("button", "sb-quick-remove", "刪除");
+        edit.type = remove.type = "button";
+        edit.setAttribute("aria-label", "編輯「" + choice.text + "」");
+        remove.setAttribute("aria-label", "刪除「" + choice.text + "」");
+        edit.addEventListener("click", () => {
+          setQuickEdit(choice);
+          nodes.quickError.hidden = true;
+          focus(nodes.quickInput);
+        });
+        remove.addEventListener("click", async () => {
+          const saved = await submit({kind:"shortcut", op:"remove", id:choice.id, expectedText:choice.text});
+          if (saved && quickEditing?.id === choice.id) setQuickEdit(null);
+          if (saved) focus(nodes.quickManage);
+        });
+        row.append(element("span", "", choice.text), edit, remove);
+        rows.append(row);
+      }
+    }
+    nodes.quickChips.replaceChildren(chips);
+    nodes.quickList.replaceChildren(rows);
+  }
+  async function saveShortcut() {
+    if (!draft || busy) return;
+    const text = nodes.quickInput.value.trim();
+    if (!text) {
+      nodes.quickError.textContent = "請輸入快捷詞。";
+      nodes.quickError.hidden = false;
+      focus(nodes.quickInput);
+      return;
+    }
+    const action = quickEditing
+      ? {kind:"shortcut", op:"edit", id:quickEditing.id, expectedText:quickEditing.text, text}
+      : {kind:"shortcut", op:"add", text};
+    if (await submit(action)) {
+      setQuickEdit(null);
+      focus(nodes.quickInput);
+    }
+  }
+  function saveReason() {
+    if (!draft || busy) return;
+    const reason = nodes.reasonInput.value;
+    const item = draft.adding ?
+      {kind:"stamp", id:draft.id, expected:draft.expected, at:draft.at, reason, previousId:draft.previousId} :
+      {kind:"reason", id:draft.id, slot:draft.slot, entryId:draft.entry.id, expectedReasonRevision:draft.entry.rev, reason};
+    submit(item);
+  }
+  function appendReason(container, reason) {
+    if (!reason) {
+      container.append(element("p", "sb-reason-copy is-blank", "尚未填寫原因"));
+      return;
+    }
+    const lines = reason.split("\n", 5);
+    if (reason.length <= 140 && lines.length <= 4) {
+      container.append(element("p", "sb-reason-copy", reason));
+      return;
+    }
+    const expand = element("details", "sb-long");
+    const summary = element("summary");
+    const preview = Array.from(lines.slice(0, 3).join("\n").slice(0, 172)).slice(0, 85).join("");
+    summary.append(element("span","sb-excerpt",preview + "…"),element("span","sb-read-more","展開全文"),element("span","sb-read-less","收起全文"));
+    const body=element("p","sb-reason-copy",reason);
+    body.addEventListener("click",()=>{
+      if (!expand.open || win.getSelection()?.toString()) return;
+      const above=summary.getBoundingClientRect().top<0;
+      expand.open=false;
+      if (above) container.scrollIntoView({block:"center"});
+    });
+    expand.append(summary,body);
+    container.append(expand);
+  }
+  function renderFilter() {
+    const groups = [];
+    for (const [archived, title] of [[false,"使用中"],[true,"封存的記憶"]]) {
+      const cards = book.cards.filter(card => Boolean(card.archived) === archived);
+      if (!cards.length) continue;
+      const group = element("fieldset", "sb-filter-group");
+      const options = element("div", "sb-filter-options");
+      group.append(element("legend","",title), options);
+      for (const card of cards) {
+        const label = element("label");
+        const input = element("input");
+        input.type = "checkbox";
+        input.value = card.id;
+        input.checked = model.includedInJournal(card, journalIds);
+        input.addEventListener("change", () => {
+          if (journalIds === null) journalIds = new Set(book.cards.filter(c => !c.archived).map(c => c.id));
+          if (input.checked) journalIds.add(card.id);
+          else journalIds.delete(card.id);
+          renderJournal();
+        });
+        label.append(input, drawing(model.iconFor(book,card).path), element("span","",card.name));
+        options.append(label);
+      }
+      groups.push(group);
+    }
+    nodes.filterChoices.replaceChildren(...groups);
+    nodes.clearFilter.disabled = !groups.length;
+  }
+  function renderJournal() {
+    const rows = model.journal(book, order, journalIds);
+    nodes.filterLabel.textContent = journalIds === null ? "篩選卡片" : "篩選卡片 · 已套用";
+    nodes.resetFilter.disabled = journalIds === null;
+    nodes.total.textContent = "共 " + rows.length + " 筆";
+    nodes.noEntries.hidden = !!rows.length;
+    if (!rows.length) {
+      nodes.noEntries.textContent = journalIds === null ? "使用中的卡片還沒有蓋章紀錄。" :
+        book.cards.some(c => journalIds.has(c.id)) ? "所選卡片還沒有蓋章紀錄。" : "請在「篩選卡片」勾選想看的卡片。";
+    }
+    nodes.newest.setAttribute("aria-pressed", String(order === "newest"));
+    nodes.oldest.setAttribute("aria-pressed", String(order === "oldest"));
+    const fragment = doc.createDocumentFragment();
+    for (let index = 0; index < rows.length; index++) {
+      const {card, slot, day, entry} = rows[index];
+      const row = element("li", "sb-event");
+      const rail = element("div", "sb-when");
+      const date = day === null ? null : new Date(day * 86400000);
+      if (date) {
+          const iso = date.toISOString().slice(0, 10);
+          const stampDate = element("time", "sb-day", iso.slice(5).replace("-", "/"));
+          stampDate.dateTime = iso;
+          if (!index || day !== rows[index - 1].day) rail.append(element("span","sb-year",iso.slice(0,4)));
+          rail.append(stampDate);
+      } else rail.append(element("span","sb-year","日期未記錄"));
+      if (entry.at != null) rail.append(element("span","sb-hour",clock.format(entry.at)));
+      const body = element("article", "sb-event-body");
+      body.setAttribute("aria-label", card.name + "，第 " + slot + " 點，" + dateLabel(day,entry.at));
+      const head = element("div","sb-event-head");
+      const icon = element("span","sb-event-icon");
+      icon.append(drawing(model.iconFor(book,card).path));
+      head.append(icon,element("h3","",card.name),element("span","sb-slot","第 " + slot + " 點"));
+      body.append(head);
+      appendReason(body,entry.reason);
+      const editButton = element("button","sb-edit-icon");
+      editButton.type = "button";
+      editButton.dataset.entry = entry.id;
+      labelEdit(editButton, entry.reason);
+      editButton.append(drawing(pencilPath));
+      editButton.addEventListener("click",() => openReason(card,slot,false));
+      head.append(editButton);
+      row.append(rail,body);
+      fragment.append(row);
+    }
+    nodes.timeline.replaceChildren(fragment);
+  }
+  function closeEditor(restoreFocus) {
+    const origin = editing?.id ? nodes.editCard : nodes.newCard;
+    editing = null;
+    layout();
+    if (restoreFocus) focus(origin);
+  }
+  function showError(message) {
+    if (draft) { nodes.reasonError.textContent = message; nodes.reasonError.hidden = false; }
+    else if (editing) { nodes.formError.textContent = message; nodes.formError.hidden = false; }
+    else warn(message);
+  }
+  function showDeletePrompt(card) {
+    if (!editing) return;
+    editing.deleteRevision = card?.changed ?? null;
+    nodes.fields.hidden = !!card;
+    nodes.deleteAsk.hidden = !!card;
+    nodes.deletePrompt.hidden = !card;
+    nodes.formError.hidden = true;
+    if (card) {
+      nodes.deleteName.textContent = "刪除「" + card.name + "」？";
+      focus(nodes.deleteCancel);
+    }
+  }
+  let retry = null;
+  async function submit(action) {
+    if (busy) return false;
+    const shortcut = action.kind === "shortcut";
+    const signature = JSON.stringify(action);
+    if (!retry || retry.signature !== signature) retry = {signature, opId:win.crypto.randomUUID()};
+    busy = true;
+    refreshVersion++;
+    root.inert = true;
+    root.setAttribute("aria-busy","true");
+    warn("");
+    nodes.quickError.hidden = nodes.reasonError.hidden = nodes.formError.hidden = true;
+    const releasing = draft;
+    try {
+      const response = await localBook("/api/action", {method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({opId:retry.opId, action}), cache:"no-store"});
+      const result = await response.json();
+      if (!response.ok) {
+        if (response.status === 409) {
+          if (model.read(result.book)) book = result.book;
+          if (editing?.deleteRevision) showDeletePrompt(null);
+          if (shortcut) {
+            if (quickEditing) {
+              const current = model.quickReasons(book).find(choice => choice.id === quickEditing.id);
+              setQuickEdit(current || null, nodes.quickInput.value);
+            }
+            renderShortcuts();
+          }
+          render();
+          retry = null;
+        }
+        throw Error(result.message || "這次未能儲存，請再試一次。");
+      }
+      if (!model.read(result.book)) throw Error("無法確認儲存結果，請重試。");
+      const oldId = active()?.id;
+      book = result.book;
+      retry = null;
+      if (shortcut) {
+        renderShortcuts();
+        announce(action.op === "remove" ? "快捷詞已刪除。" : "快捷詞已儲存。");
+        return true;
+      }
+      if (["reset","restore"].includes(action.kind)) {
+        journalIds=null; archiveId=null; showingArchive=!!book.cards.length && book.cards.every(c=>c.archived);
+        inspected=0; walletPage=activeWalletPage(); gridPage=pageAtPoint(active());
+        render(); win.scrollTo(0,0); return true;
+      }
+      if (action.kind === "create") showingArchive = false;
+      if (action.kind === "archive") { showingArchive = true; archiveId = action.id; }
+      const card = active();
+      walletPage = activeWalletPage();
+      if (action.kind !== "reason") gridPage = pageAtPoint(card);
+      if (action.kind !== "reason" || oldId !== card?.id) inspected = 0;
+      if (releasing) closeReason(false);
+      if (["create","edit","delete"].includes(action.kind)) closeEditor(false);
+      const stamped = action.kind === "stamp" && card?.id === action.id;
+      render(stamped ? card.points : undefined);
+      root.inert = false;
+      if (action.kind === "reason") {
+        announce("蓋章原因已儲存。");
+        const origin = section === "diary" ? Array.from(nodes.timeline.querySelectorAll("[data-entry]")).find(el => el.dataset.entry === action.entryId) : nodes.dateEdit;
+        focus(origin || nodes.diaryTab);
+        if (releasing) win.scrollTo(0,releasing.scrollY);
+      } else if (stamped) {
+        announce("已蓋第 " + card.points + " 點。" + (card.points === card.size ? "這張卡已集滿。" : ""));
+        const stampedCell = nodes.grid.querySelector('[data-slot="' + card.points + '"]');
+        const target = stampedCell || nodes.grid.querySelector(".is-next");
+        focus(target);
+        if (stampedCell) win.scrollTo(0, releasing.scrollY);
+        else target.scrollIntoView({block:"nearest"});
+      } else if (action.kind === "archive") {
+        announce("卡片已移至「封存的記憶」。");
+        focus(nodes.archivedView);
+        win.scrollTo(0,0);
+      } else {
+        announce(action.kind === "delete" ? "卡片已刪除。" : action.kind === "create" ? "卡片已建立。" : "卡片已更新。");
+        focus(card ? nodes.editCard : nodes.newCard);
+      }
+    } catch (err) {
+      const message = err instanceof TypeError || err instanceof SyntaxError ? "請檢查本機儲存空間。" : err.message;
+      if (shortcut) {
+        nodes.quickError.textContent = message;
+        nodes.quickError.hidden = false;
+      } else if (nodes.prefs.open) info(message);
+      else showError(message + (draft ? " 你輸入的文字仍在這裡。" : ""));
+      return false;
+    } finally {
+      busy = false;
+      root.inert = false;
+      root.removeAttribute("aria-busy");
+    }
+  }
+  async function refresh() {
+    if (busy || editing || draft || nodes.guide.open || nodes.prefs.open || nodes.sealDialog.open || doc.hidden) return;
+    const attempt = ++refreshVersion;
+    try {
+      const response = await localBook("/api/book",{cache:"no-store"});
+      const result = response.ok && await response.json();
+      if (attempt !== refreshVersion || busy || editing || draft || nodes.guide.open || nodes.prefs.open || nodes.sealDialog.open || !model.read(result.book)) return;
+      const before = active();
+      book = result.book;
+      if (before?.id !== active()?.id || before?.points !== active()?.points) {
+        inspected = 0; gridPage = pageAtPoint(active()); walletPage = activeWalletPage();
+      }
+      render();
+    } catch { /* The last confirmed book remains on screen. */ }
+  }
+  function refreshChoices() {
+    const size = Number(nodes.sizeInput.value);
+    for (const b of nodes.presets.children) b.setAttribute("aria-pressed", Number(b.value) === size ? "true" : "false");
+    const edited = editing && editing.id && book.cards.find(c => c.id === editing.id);
+    const minimum = Math.max(6, Math.ceil((edited ? edited.points : 0) / 6) * 6);
+    nodes.minus.disabled = Number.isFinite(size) && size <= minimum;
+    nodes.sizeHint.textContent = edited && edited.points > 0 ?
+      "每排 6 格。已蓋 " + edited.points + " 點，至少保留 " + minimum + " 格。" : "每排 6 格，格數可以直接輸入。";
+  }
+  function formChanged() { nodes.formError.hidden = true; refreshChoices(); }
+  function prepareEditor(card) {
+    if (busy || editing || draft) return;
+    const icon = card ? model.iconFor(book, card) : model.suggestedIcon(book);
+    editing = {revision:card?.changed, id:card ? card.id : null, icon:icon.id, iconPage:Math.floor(CARD_ICONS.indexOf(icon) / PAGE_TILES)};
+    nodes.formTitle.textContent = card ? "編輯卡片" : "新增卡片";
+    nodes.nameInput.value = card ? card.name : "";
+    nodes.sizeInput.value = card ? String(card.size) : "18";
+    nodes.capacity.hidden = !!card?.archived;
+    nodes.save.textContent = card ? "儲存變更" : "建立卡片";
+    nodes.deleteArea.hidden = !card;
+    showDeletePrompt(null);
+    renderPicker();
+    refreshChoices();
+    layout();
+    win.scrollTo(0,0);
+    focus(nodes.formTitle);
+  }
+  function stepSize(direction) {
+    const num = Number(nodes.sizeInput.value);
+    let size = 6;
+    if (Number.isSafeInteger(num)) {
+      size = direction > 0 ? (Math.floor(num / 6) + 1) * 6 : (Math.ceil(num / 6) - 1) * 6;
+    }
+    const edited = editing && editing.id && book.cards.find(c => c.id === editing.id);
+    const min = Math.max(6, Math.ceil((edited ? edited.points : 0) / 6) * 6);
+    if (Number.isSafeInteger(size)) nodes.sizeInput.value = String(Math.max(min, size));
+    formChanged();
+  }
+  nodes.newCard.addEventListener("click", () => prepareEditor(null));
+  nodes.editorCancel.addEventListener("click", () => { if (!busy) closeEditor(true); });
+  nodes.editCard.addEventListener("click", () => {
+    if (active()) prepareEditor(active());
+  });
+  nodes.usingView.addEventListener("click", () => showWallet(false));
+  nodes.archivedView.addEventListener("click", () => showWallet(true));
+  nodes.sealAsk.addEventListener("click", () => {
+    const card = active();
+    if (busy || !card || card.archived || card.points !== card.size) return;
+    sealRequest = {kind:"archive", id:card.id, expectedRevision:card.changed, confirmed:true};
+    nodes.sealTitle.textContent = "封印「" + card.name + "」？";
+    nodes.sealDialog.showModal();
+    focus(nodes.sealCancel);
+  });
+  nodes.sealCancel.addEventListener("click", () => nodes.sealDialog.close());
+  nodes.sealConfirm.addEventListener("click", () => {
+    if (!nodes.sealDialog.open || !sealRequest || busy) return;
+    const action = sealRequest;
+    nodes.sealDialog.close();
+    submit(action);
+  });
+  nodes.sealDialog.addEventListener("close", () => { sealRequest = null; });
+  nodes.prev.addEventListener("click", () => { if (active()) { gridPage--; renderGrid(active()); } });
+  nodes.next.addEventListener("click", () => { if (active()) { gridPage++; renderGrid(active()); } });
+  nodes.minus.addEventListener("click", () => stepSize(-1));
+  nodes.plus.addEventListener("click", () => stepSize(1));
+  nodes.nameInput.addEventListener("input", formChanged);
+  nodes.sizeInput.addEventListener("input", formChanged);
+  function saveEditor() {
+    if (!editing || editing.saving || editing.deleteRevision) return;
+    const size = Number(nodes.sizeInput.value);
+    const card = editing.id && book.cards.find(c => c.id === editing.id);
+    const name = nodes.nameInput.value;
+    const issue = model.fieldError(name, size, card ? card.points : 0);
+    if (issue) { showError(issue); focus(name.trim() ? nodes.sizeInput : nodes.nameInput); return; }
+    editing.saving = true;
+    const draft = editing;
+    submit({kind:draft.id ? "edit" : "create",id:draft.id,name,size,icon:draft.icon,expectedRevision:draft.revision}).finally(() => { draft.saving = false; });
+  }
+  nodes.save.addEventListener("click", saveEditor);
+  nodes.deleteAsk.addEventListener("click", () => {
+    if (!editing?.id || editing.saving) return;
+    const card = book.cards.find(c => c.id === editing.id);
+    if (card) showDeletePrompt(card);
+  });
+  function keepCard() {
+    if (!editing || editing.saving) return;
+    showDeletePrompt(null);
+    focus(nodes.deleteAsk);
+  }
+  nodes.deleteCancel.addEventListener("click", keepCard);
+  nodes.deleteConfirm.addEventListener("click", () => {
+    const draft = editing;
+    if (!draft?.deleteRevision || draft.saving) return;
+    draft.saving = true;
+    submit({kind:"delete",id:draft.id,expectedRevision:draft.deleteRevision}).finally(() => { draft.saving = false; });
+  });
+  nodes.walletNext.append(drawing("m9 5 7 7-7 7"));
+  nodes.iconNext.append(drawing("m9 5 7 7-7 7"));
+  nodes.walletNext.addEventListener("click", () => {
+    const pages = Math.ceil(walletCards().length / PAGE_TILES);
+    if (pages < 2) return;
+    walletPage = (walletPage + 1) % pages;
+    renderList();
+  });
+  nodes.iconNext.addEventListener("click", () => {
+    if (!editing) return;
+    editing.iconPage = (editing.iconPage + 1) % Math.ceil(CARD_ICONS.length / PAGE_TILES);
+    renderPicker();
+  });
+  nodes.dateClose.addEventListener("click", () => {
+    const slot = inspected;
+    inspected = 0;
+    renderDate(active());
+    const origin = nodes.grid.querySelector('[data-slot="' + slot + '"]');
+    if (origin) focus(origin);
+  });
+  nodes.fields.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+    if (e.target !== nodes.nameInput && e.target !== nodes.sizeInput) return;
+    e.preventDefault();
+    saveEditor();
+  });
+  for (const size of [6,12,18,24,36]) {
+    const b = element("button","",size + " 格"); b.type = "button"; b.value = String(size);
+    b.addEventListener("click", () => { nodes.sizeInput.value = String(size); formChanged(); });
+    nodes.presets.append(b);
+  }
+  root.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !editing || editing.saving) return;
+    if (editing.deleteRevision) keepCard();
+    else closeEditor(true);
+  });
+  nodes.reasonSave.addEventListener("click",saveReason);
+  nodes.quickManage.addEventListener("click",() => manageShortcuts(nodes.quickPanel.hidden));
+  nodes.quickSave.addEventListener("click",saveShortcut);
+  nodes.quickCancel.addEventListener("click",() => {
+    nodes.quickError.hidden = true;
+    setQuickEdit(null);
+    focus(nodes.quickInput);
+  });
+  nodes.quickInput.addEventListener("input",() => { nodes.quickError.hidden = true; });
+  nodes.quickInput.addEventListener("keydown",event => {
+    if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
+      event.preventDefault();
+      saveShortcut();
+    }
+  });
+  for (const name of ["input","keydown","pointerdown"]) {
+    nodes.reasonInput.addEventListener(name,() => { lastQuickEnd = null; });
+  }
+  nodes.reasonCancel.addEventListener("click",() => { if (!busy) closeReason(); });
+  nodes.dateEdit.addEventListener("click",() => { if (inspected) openReason(active(),inspected,false); });
+  nodes.clearFilter.addEventListener("click",() => { journalIds = new Set(); renderFilter(); renderJournal(); });
+  nodes.resetFilter.addEventListener("click",() => { journalIds = null; renderFilter(); renderJournal(); });
+  for (const [button,sort] of [[nodes.newest,"newest"],[nodes.oldest,"oldest"]]) {
+    button.addEventListener("click",() => {
+      order = sort;
+      try { win.localStorage.setItem("offwork.journal.order",order); } catch {}
+      renderJournal();
+    });
+  }
+  function updatePage() {
+    const requested = currentSection();
+    if (requested === section) return;
+    if (busy || draft || editing) {
+      win.history.replaceState(null,"",section === "diary" ? "#diary" : "#cards");
+      return;
+    }
+    section = requested;
+    render();
+    win.scrollTo(0,0);
+  }
+  for (const tab of [nodes.cardTab,nodes.diaryTab]) {
+    tab.addEventListener("click",event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (tab.getAttribute("aria-current") === "page") return;
+      win.history.pushState(null,"",tab.getAttribute("href"));
+      updatePage();
+    });
+  }
+  win.addEventListener("popstate",updatePage);
+  win.addEventListener("hashchange",updatePage);
+  root.addEventListener("keydown",e => {
+    if (e.key !== "Escape" || !draft || busy) return;
+    if (nodes.quickPanel.hidden) closeReason();
+    else { manageShortcuts(false); focus(nodes.quickManage); }
+  });
+  doc.addEventListener("visibilitychange",refresh);
+  win.addEventListener("online",refresh);
+  win.addEventListener("pageshow",e => { if (e.persisted) refresh(); });
+  render();
+}
+async function openStampBook() {
+  const root = document.getElementById("offwork-stampbook");
+  const status = document.getElementById("load-state");
+  const model = makeStampBookModel();
+  let offerSignIn = false;
+  status.textContent = "正在開啟卡夾…";
+  try {
+    const response = await localBook("/api/book",{cache:"no-store"});
+    const isJson = response.headers.get("content-type")?.includes("application/json");
+    offerSignIn = response.status === 401 || response.status === 403 || (response.ok && !isJson);
+    if (!isJson) throw Error(offerSignIn ? "請登入 ChatGPT 後再開啟卡夾。" : "卡夾服務暫時無法回應，請稍後重試。");
+    const result = await response.json();
+    if (!response.ok) throw Error(result.message || "卡夾服務暫時無法回應，請稍後重試。");
+    const book = model.read(result.book);
+    if (!book) throw Error("暫時無法讀取卡夾資料，請重新載入。");
+    startStampBook(root,model,window,document,book);
+    root.hidden = false;
+    status.hidden = true;
+  } catch (error) {
+    const message = error instanceof TypeError ? "連線中斷，請確認本機儲存權限。" : error.message;
+    status.replaceChildren(document.createTextNode(message));
+    if (offerSignIn) {
+      const login = document.createElement("a");
+      login.textContent = "使用 ChatGPT 登入";
+      login.href = "/signin-with-chatgpt?return_to=" + encodeURIComponent(window.location.pathname);
+      login.target = "_top";
+      status.append(login);
+    }
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.textContent = "重新載入";
+    retryButton.addEventListener("click",openStampBook,{once:true});
+    status.append(retryButton);
+  }
+}
+openStampBook();
+</script></body></html>
